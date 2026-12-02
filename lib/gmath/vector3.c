@@ -3,6 +3,7 @@
 #include "util.h"
 
 #include <math.h>
+#include <stdlib.h>
 
 const vector3f vector3f_up = { 0.0f, 1.0f, 0.0f };
 const vector3f vector3f_down = { 0.0f, -1.0f, 0.0f };

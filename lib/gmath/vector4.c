@@ -4,6 +4,7 @@
 #include "vector3.h"
 
 #include <math.h>
+#include <stdlib.h>
 
 vector4f vector4f_zero()
 {

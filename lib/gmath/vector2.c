@@ -3,6 +3,7 @@
 #include "util.h"
 
 #include <math.h>
+#include <stdlib.h>
 
 vector2f vector2f_zero()
 {
