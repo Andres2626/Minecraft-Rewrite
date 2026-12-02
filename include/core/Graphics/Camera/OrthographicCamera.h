@@ -22,7 +22,7 @@ namespace MC
 		public:
 			void Update();
 		public:
-			Math::mat4 GetProjection() const;
+			mat4 GetProjection() const;
 		};
 	}
 }

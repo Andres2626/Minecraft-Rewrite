@@ -6,8 +6,9 @@
 #include "Buffers/VertexBuffer.h"
 #include "Buffers/VertexArray.h"
 
-#include "Math/Math.h"
 #include "Utils/Util.h"
+
+#include <lib/gmath/gmath.h>
 
 #include <memory>
 #include <vector>
@@ -18,9 +19,9 @@ namespace MC
 	{
 		struct Vertex
 		{
-			Math::vec3 pos;
-			Math::vec3 color;
-			Math::vec2 uv;
+			vec3 pos;
+			vec3 color;
+			vec2 uv;
 			float brig;
 			float tid; /* texture index */
 		};

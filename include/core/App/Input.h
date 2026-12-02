@@ -4,7 +4,8 @@
 #include "InputDefs.h"
 
 #include "Events/EventManager.h"
-#include "Math/Math.h"
+
+#include <lib/gmath/gmath.h>
 
 #define MC_MAX_KEYS 349
 #define MC_MAX_BUTTONS 9
@@ -50,12 +51,12 @@ namespace MC
 			static void SetCursorState(void *handle, int state);
         public:
             static void SetMouseFirst(bool first);
-            static void SetMouseLast(const Math::vec2 &last);
+            static void SetMouseLast(const vec2 &last);
 		public:
 			static double GetMouseX();
 			static double GetMouseY();
             static bool GetMouseFirst();
-			static Math::vec2 GetMouseLast();
+			static vec2 GetMouseLast();
 		private:
 			void OnEvent(Events::Event& ev) override;
 		};

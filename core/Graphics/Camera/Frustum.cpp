@@ -17,10 +17,10 @@ namespace MC {
             frustum[side][3] /= magnitude;
         }
 
-        void Frustum::Calculate(const Math::mat4 &proj, const Math::mat4 &view) 
+        void Frustum::Calculate(const mat4 &proj, const mat4 &view) 
         {
-            Math::mat4 _clip = proj * view;
-            float* clip = (float*)&_clip; /* Convert mat4 to float array */
+            mat4 _clip = matrix4f_mult_mat(&proj, &view);
+            float *clip = &_clip.elements[0][0];
 
             ft[0][0] = clip[3] - clip[0];
             ft[0][1] = clip[7] - clip[4];
@@ -59,7 +59,7 @@ namespace MC {
             NormalizePlane(ft, 5);
         }
 
-        bool Frustum::PointInside(Math::vec3 pos) 
+        bool Frustum::PointInside(vec3 pos) 
         {
             for (int i = 0; i < 6; i++) {
                 if (ft[i][0] * pos.x + ft[i][1] * pos.y + ft[i][2] * pos.z + ft[i][3] <= 0)
@@ -72,7 +72,7 @@ namespace MC {
         {
             for (int i = 0; i < 6; i++)
             {
-                Math::vec3 p;
+                vec3 p;
 
                 p.x = (ft[i][0] >= 0.0f) ? aabb.p1.x : aabb.p0.x;
                 p.y = (ft[i][1] >= 0.0f) ? aabb.p1.y : aabb.p0.y;
@@ -108,7 +108,7 @@ namespace MC {
             return true;
         }
 
-        bool Frustum::SphereInside(Math::vec3 pos, float r) 
+        bool Frustum::SphereInside(vec3 pos, float r) 
         {
             for (int i = 0; i < 6; i++) {
                 if (ft[i][0] * pos.x + ft[i][1] * pos.y + ft[i][2] * pos.z + ft[i][3] <= -r) {

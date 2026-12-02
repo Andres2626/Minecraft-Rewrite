@@ -9,7 +9,6 @@
 #include <memory>
 
 using namespace MC;
-using namespace Math;
 using namespace Graphics;
 
 class BushModel : public IInstancedModel

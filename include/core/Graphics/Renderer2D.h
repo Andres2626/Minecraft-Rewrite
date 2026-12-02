@@ -28,14 +28,14 @@ namespace MC
 		public:
 			void AddVertex(const Vertex &vert);
 			void AddQuad(const Vertex& v1, const Vertex &v2, const Vertex &v3, const Vertex &v4);
-			void DrawLine(Math::vec2 start, Math::vec2 end, Math::vec3 color, float thickness = 0.3f);
-			void DrawRect(Math::vec2 start, Math::vec2 size, Math::vec3 color, float thickness = 0.3f);
-			void FillRect(Math::vec2 start, Math::vec2 size, Math::vec3 color);
-			void DrawTextWS(IFont *font, Math::vec2 pos, Math::vec3 color, const char *str);
-			void DrawText(IFont *font, Math::vec2 pos, Math::vec3 color, const char *str);
-			void DrawText(IFont *font, Math::vec2 pos, Math::vec3 color, bool dark, const char *str);
-			int DrawFormatedText(IFont* font, Math::vec2 pos, Math::vec3 color, bool dark, const char* fmt, ...);
-			int DrawFormatedTextWS(IFont* font, Math::vec2 pos, Math::vec3 color, const char* fmt, ...);
+			void DrawLine(vec2 start, vec2 end, vec3 color, float thickness = 0.3f);
+			void DrawRect(vec2 start, vec2 size, vec3 color, float thickness = 0.3f);
+			void FillRect(vec2 start, vec2 size, vec3 color);
+			void DrawTextWS(IFont *font, vec2 pos, vec3 color, const char *str);
+			void DrawText(IFont *font, vec2 pos, vec3 color, const char *str);
+			void DrawText(IFont *font, vec2 pos, vec3 color, bool dark, const char *str);
+			int DrawFormatedText(IFont* font, vec2 pos, vec3 color, bool dark, const char* fmt, ...);
+			int DrawFormatedTextWS(IFont* font, vec2 pos, vec3 color, const char* fmt, ...);
 		public:
 			void Render();
 		public:

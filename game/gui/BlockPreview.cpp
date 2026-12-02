@@ -5,9 +5,9 @@
 BlockPreview::BlockPreview()
 {
 	VertexLayout VL;
-	VL.AddAttribute<Math::vec3>(SHADER_VERTEX_BIT, sizeof(Vertex), (void*)offsetof(Vertex, pos));
-	VL.AddAttribute<Math::vec3>(SHADER_COLOR_BIT, sizeof(Vertex), (void*)offsetof(Vertex, color));
-	VL.AddAttribute<Math::vec2>(SHADER_TEX_BIT, sizeof(Vertex), (void*)offsetof(Vertex, uv));
+	VL.AddAttribute<vec3>(SHADER_VERTEX_BIT, sizeof(Vertex), (void*)offsetof(Vertex, pos));
+	VL.AddAttribute<vec3>(SHADER_COLOR_BIT, sizeof(Vertex), (void*)offsetof(Vertex, color));
+	VL.AddAttribute<vec2>(SHADER_TEX_BIT, sizeof(Vertex), (void*)offsetof(Vertex, uv));
 	m_Mesh = std::make_unique<Mesh>(VL);
 	m_BPShader = &ShaderManager::Get("hud2");
 }
@@ -45,7 +45,7 @@ void BlockPreview::AddFace(MeshData &buff, Face f, Block& t)
 
 	vec2 uv = { 0.0f, 0.0f };
 	BlockModel &model = static_cast<BlockModel&>(ModelManager::GetModelType(ModelType::BLOCK));
-	ivec3* quad = model.GetBlockFace(f);
+	ivec3 *quad = model.GetBlockFace(f);
 
 	switch (f)
 	{
@@ -71,17 +71,21 @@ void BlockPreview::AddFace(MeshData &buff, Face f, Block& t)
 		return;
 	}
 
+	vec2 u0 = vector2f_component(0, UV_COORD);
+	vec2 u1 = vector2f_component(UV_COORD, UV_COORD);
+	vec2 u2 = vector2f_component(UV_COORD, 0);
+
 	vec2 uvs[] = {
-		uv + vec2(0, UV_COORD),
-		uv + vec2(UV_COORD, UV_COORD),
-		uv + vec2(UV_COORD, 0),
+		vector2f_add_vec(&uv, &u0),
+		vector2f_add_vec(&uv, &u1),
+		vector2f_add_vec(&uv, &u2),
 		uv
 	};
 
-	Vertex v0 = { quad[0], vec3(1.0f), uvs[0] };
-	Vertex v1 = { quad[1], vec3(1.0f), uvs[1] };
-	Vertex v2 = { quad[2], vec3(1.0f), uvs[2] };
-	Vertex v3 = { quad[3], vec3(1.0f), uvs[3] };
+	Vertex v0 = { vector3f_vector3i(&quad[0]), vector3f_scalar(1.0f), uvs[0] };
+	Vertex v1 = { vector3f_vector3i(&quad[1]), vector3f_scalar(1.0f), uvs[1] };
+	Vertex v2 = { vector3f_vector3i(&quad[2]), vector3f_scalar(1.0f), uvs[2] };
+	Vertex v3 = { vector3f_vector3i(&quad[3]), vector3f_scalar(1.0f), uvs[3] };
 
 	MeshFactory::AddQuad(buff, v0, v1, v2, v3);
 	MeshFactory::AddIndices(buff, count);
@@ -89,19 +93,26 @@ void BlockPreview::AddFace(MeshData &buff, Face f, Block& t)
 
 void BlockPreview::Render(vec2 winsize, Texture *tex, OrthographicCamera *cam)
 {
-	glm::mat4 VM = glm::mat4(1.0f);
-	VM = translate(VM, { 0.0f, 0.0f, -200.0f });
+	vec3 pos = vector3f_component(0.0f, 0.0f, -200.0f);
+	vec3 sz = vector3f_component(winsize.x - 16.0f, winsize.y - 16.0f, 0.0f);
+	vec3 scale = vector3f_scalar(16.0f);
+	vec3 p0 = vector3f_component(1.5f, -0.5f, -0.5f);
+	vec3 p1 = vector3f_component(-2.0f, 0.0f, 0.0f);
 
-	mat4 TileModel = glm::mat4(1.0f);
-	TileModel = translate(TileModel, { winsize.x - 16.0f, winsize.y - 16.0f, 0.0f });
-	TileModel = scale(TileModel, { 16.0f, 16.0f, 16.0f });
-	TileModel = rotate(TileModel, glm::radians(30.0f), { 1.0f, 0.0f, 0.0f });
-	TileModel = rotate(TileModel, glm::radians(45.0f), { 0.0f, 1.0f, 0.0f });
-	TileModel = translate(TileModel, { 1.5f, -0.5f, -0.5f });
-	TileModel = translate(TileModel, { -2.0f, 0.0f, 0.0f });
+	mat4 VM = matrix4f_identity();
+	VM = matrix4f_translate(&VM, &pos);
+
+	mat4 TileModel = matrix4f_identity();
+	TileModel = matrix4f_translate(&TileModel, &sz);
+	TileModel = matrix4f_scale(&TileModel, &scale);
+	TileModel = matrix4f_rotate(&TileModel, math_rad(30.0f), &vector3f_right);
+	TileModel = matrix4f_rotate(&TileModel, math_rad(45.0f), &vector3f_up);
+	TileModel = matrix4f_translate(&TileModel, &p0);
+	TileModel = matrix4f_translate(&TileModel, &p1);
 
 	m_BPShader->Bind();
-	m_BPShader->SetUniform("s_VP", cam->GetProjection() * VM);
+	mat4 P = cam->GetProjection();
+	m_BPShader->SetUniform("s_VP", matrix4f_mult_mat(&P, &VM));
 	m_BPShader->SetUniform("s_M", TileModel);
 
 	/* render tile */

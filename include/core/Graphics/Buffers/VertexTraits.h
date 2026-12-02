@@ -1,8 +1,9 @@
 #pragma once
 
-#include "Math/Math.h"
-
 #include "common.h"
+
+#include <lib/gmath/gmath.h>
+
 
 namespace MC 
 {
@@ -77,21 +78,21 @@ namespace MC
 		};
 
 		template<>
-		struct VertexTrait<Math::vec4>
+		struct VertexTrait<vec4>
 		{
 			static constexpr VertexType type = VertexType::Float4;
 			static constexpr i32t size = 4;
 		};
 
 		template<>
-		struct VertexTrait<Math::vec3>
+		struct VertexTrait<vec3>
 		{
 			static constexpr VertexType type = VertexType::Float3;
 			static constexpr i32t size = 3;
 		};
 
 		template<>
-		struct VertexTrait<Math::vec2>
+		struct VertexTrait<vec2>
 		{
 			static constexpr VertexType type = VertexType::Float2;
 			static constexpr i32t size = 2;

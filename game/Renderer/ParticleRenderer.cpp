@@ -21,13 +21,13 @@ void ParticleRenderer::Render(Player &player, float alpha)
     PROFILE_FUNCTION();
     m_Shader->Bind();
     m_Shader->SetUniform("s_VP", player.GetVP());
-    m_Shader->SetUniform("s_camUp", player.Cam.up);
-    m_Shader->SetUniform("s_camRight", player.Cam.right);
+    m_Shader->SetUniform("s_camUp", player.Cam.vec.up);
+    m_Shader->SetUniform("s_camRight", player.Cam.vec.right);
 
     m_Instances.clear();
 
     for (auto& z : m_Entities->Get<Particle>()) {
-        vec3 p1 = mix(z->attr.oldPos, z->attr.pos, alpha);
+        vec3 p1 = vector3f_lerp(&z->attr.oldPos, &z->attr.pos, alpha);
         m_Instances.push_back({ p1, z->m_Tex, z->m_TextureOff });
     }
 

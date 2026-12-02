@@ -2,10 +2,10 @@
 
 #include <Graphics/MeshFactory.h>
 #include <Graphics/Shader/Shader.h>
-#include <Math/Math.h>
+
+#include <lib/gmath/gmath.h>
 
 using namespace MC;
-using namespace Math;
 using namespace Graphics;
 
 class Cube

@@ -42,7 +42,9 @@ void Block::OnDestroy(Level *lev, const ivec3 &pos, EntityManager &entities)
 	}
 }
 
-AABB Block::GetAABB(const ivec3& pos)
+AABB Block::GetAABB(const ivec3 &pos)
 {
-	return AABB(pos, pos + ivec3(1, 1, 1));
+	vec3 p0 = vector3f_component((float)pos.x, (float)pos.y, (float)pos.z);
+	vec3 p1 = vector3f_component(pos.x + 1.0f, pos.y + 1.0f, pos.z + 1.0f);
+	return AABB(p0, p1);
 }

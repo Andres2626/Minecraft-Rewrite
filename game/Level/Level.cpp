@@ -266,7 +266,7 @@ bool Level::BuildMap()
 				if (cliffmap[idx] < 128)
 					sHv = fHv;
 
-				int maxHeight = max(sHv, fHv) / 8 + m_Size.y / 3;
+				int maxHeight = math_maxi(sHv, fHv) / 8 + m_Size.y / 3;
 				int maxRockHeight = rockmap[idx] / 8 + m_Size.y / 3;
 
 				m_HeightMap[x + z * m_Size.x] = maxHeight;
@@ -307,7 +307,7 @@ void Level::Render(Player *player)
 	 */
 	m_Shader->Bind();
 	m_Shader->SetUniform("s_VP", player->GetVP());
-	m_Shader->SetUniform("s_cpos", player->Cam.pos);
+	m_Shader->SetUniform("s_cpos", player->Cam.vec.position);
 
 	m_TerrainAtlas.Bind(0);
 
@@ -379,22 +379,20 @@ std::vector<AABB> &Level::GetCubes(const AABB &aabb)
 {
 	m_cubes.clear();
 
-	vec3 p0 = aabb.p0;
-	vec3 p1 = aabb.p1 + 1.0f;
+	ivec3 z = vector3i_zero();
+	ivec3 p0 = vector3i_component((int)aabb.p0.x, (int)aabb.p0.y, (int)aabb.p0.z);
+	ivec3 p1 = vector3i_component((int)aabb.p1.x, (int)aabb.p1.y, (int)aabb.p1.z);
+	p1 = vector3i_add_scalar(&p1, 1);
 
-	p0.x = std::max(p0.x, 0.0f);
-	p0.y = std::max(p0.y, 0.0f);
-	p0.z = std::max(p0.z, 0.0f);
-	Math::clamp(p0, vec3(0.0f), vec3(m_Size.x, m_Size.y, m_Size.z));
+	p0 = vector3i_max(&p0, &z);
+	vector3i_clamp(&p0, &z, &m_Size);
 
 	/* check all player adjacent blocks */
 	for (int x3 = (int)p0.x; x3 < p1.x; ++x3) {
 		for (int y3 = (int)p0.y; y3 < p1.y; ++y3) {
 			for (int z3 = (int)p0.z; z3 < p1.z; ++z3) {
-
 				if (!IsSolidTile({x3, y3, z3}))
 					continue;
-
 				Block& blk = BlockManager::GetBlockType(GetBlockType({ x3, y3, z3 }));
 				AABB box = blk.GetAABB({x3, y3, z3});
 				m_cubes.push_back(box);

@@ -22,7 +22,6 @@ using namespace Physics;
 using namespace App;
 using namespace Events;
 using namespace Layers;
-using namespace Math;
 using namespace File;
 
 class Minecraft : public Default, public IEventListener

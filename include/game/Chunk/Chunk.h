@@ -9,13 +9,13 @@
 #include <Graphics/Mesh.h>
 #include <Graphics/Shader/Shader.h>
 #include <Graphics/MeshFactory.h>
-#include <Math/Math.h>
+
+#include <lib/gmath/gmath.h>
 
 #include <vector>
 #include <memory>
 
 using namespace MC;
-using namespace Math;
 using namespace Graphics;
 using namespace Physics;
 

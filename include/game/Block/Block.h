@@ -3,8 +3,9 @@
 #include "Model/IModel.h"
 
 #include "Physics/AABB.h"
-#include "Math/Math.h"
 #include "Utils/Random.h"
+
+#include <lib/gmath/gmath.h>
 
 /*
  * each cell of the texture atlas occupies 1/16 in the UV coordinates.
@@ -13,7 +14,6 @@
 #define UV_COORD 0.0624375f
 
 using namespace MC;
-using namespace Math;
 using namespace Physics;
 
 class Level;

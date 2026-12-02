@@ -12,9 +12,9 @@
 BushModel::BushModel()
 {
 	VertexLayout VL, IVL;
-	VL.AddAttribute<Math::vec3>(SHADER_VERTEX_BIT, sizeof(Vertex), (void*)offsetof(Vertex, pos));
-	VL.AddAttribute<Math::vec3>(SHADER_COLOR_BIT, sizeof(Vertex), (void*)offsetof(Vertex, color));
-	VL.AddAttribute<Math::vec2>(SHADER_TEX_BIT, sizeof(Vertex), (void*)offsetof(Vertex, uv));
+	VL.AddAttribute<vec3>(SHADER_VERTEX_BIT, sizeof(Vertex), (void*)offsetof(Vertex, pos));
+	VL.AddAttribute<vec3>(SHADER_COLOR_BIT, sizeof(Vertex), (void*)offsetof(Vertex, color));
+	VL.AddAttribute<vec2>(SHADER_TEX_BIT, sizeof(Vertex), (void*)offsetof(Vertex, uv));
 	IVL.AddAttribute<vec3>(5, sizeof(StaticBlockInstance), (void*)offsetof(StaticBlockInstance, pos), 1);
 	IVL.AddAttribute<float>(6, sizeof(StaticBlockInstance), (void*)offsetof(StaticBlockInstance, brightness), 1);
 

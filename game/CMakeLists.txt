@@ -17,7 +17,6 @@ set_property(TARGET ${MCVER} PROPERTY VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_SOU
 # dependencies include directory
 target_include_directories(${MCVER} PRIVATE ${stb_SOURCE_DIR})
 target_include_directories(${MCVER} PRIVATE ${gleq_SOURCE_DIR})
-target_include_directories(${MCVER} PRIVATE ${glm_SOURCE_DIR})
 
 # include directory
 target_include_directories(${MCVER} PRIVATE ${INCDIR})
@@ -36,7 +35,7 @@ else()
     target_link_libraries(${MCVER} PRIVATE zlib glfw gfx)
 endif()
 
-target_link_libraries(${MCVER} PRIVATE mccore glm stb spdlog::spdlog)
+target_link_libraries(${MCVER} PRIVATE mccore gmath stb spdlog::spdlog)
 
 # copy .dll files to .exe directory
 if(WIN32 AND NOT EMSCRIPTEN)

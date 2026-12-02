@@ -17,9 +17,9 @@ Chunk::Chunk(Level *level, const ivec3 &pos)
 	m_Queued = false;
 
 	/* build chunk box */
-	m_Box = AABB({ pos.x * CHUNK_XYZ, pos.y * CHUNK_XYZ, pos.z * CHUNK_XYZ }, 
-		       { (pos.x * CHUNK_XYZ) + CHUNK_XYZ, (pos.y * CHUNK_XYZ) + CHUNK_XYZ, 
-		       (pos.z * CHUNK_XYZ) + CHUNK_XYZ });
+	ivec3 p0 = vector3i_mult_scalar(&pos, CHUNK_XYZ);
+	ivec3 p1 = vector3i_add_scalar(&p0, CHUNK_XYZ);
+	m_Box = AABB(vector3f_vector3i(&p0), vector3f_vector3i(&p1));
 
 	Build();
 }
@@ -35,7 +35,7 @@ void Chunk::Build()
 	if (!m_Dirty)
 		return; /* advoid chunk rebuilding */
 
-	m_ChunkMesh.Build(m_Level, m_Pos);
+	m_ChunkMesh.Build(m_Level, vector3f_vector3i(&m_Pos));
 
 	m_Dirty = false;
 }

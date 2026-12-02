@@ -1,5 +1,4 @@
 set(ZLIBREPO https://github.com/madler/zlib.git)
-set(GLMREPO https://github.com/g-truc/glm.git)
 set(STBREPO https://github.com/nothings/stb.git)
 set(SPDLOGREPO https://github.com/gabime/spdlog.git)
 
@@ -42,11 +41,7 @@ if(MC_AUTODEP)
     # ZLIB
     FetchContent_Declare(zlib GIT_REPOSITORY ${ZLIBREPO} GIT_TAG v1.3.2)
     FetchContent_MakeAvailable(zlib)
-
-    # GLM
-    FetchContent_Declare(glm GIT_REPOSITORY ${GLMREPO} GIT_TAG 1.0.3)
-    FetchContent_MakeAvailable(glm)
-
+    
     # STB
     FetchContent_Declare(stb GIT_REPOSITORY ${STBREPO} GIT_TAG master)
     FetchContent_MakeAvailable(stb)
@@ -67,7 +62,6 @@ else()
         add_subdirectory(GLFW)
     endif()
     
-    add_subdirectory(glm)
     add_subdirectory(zlib)
     add_subdirectory(spdlog)
     target_include_directories(stb INTERFACE stb/)

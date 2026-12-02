@@ -146,16 +146,16 @@ namespace MC
             glfwSetCursorPosCallback(win, [](GLFWwindow* native, double x, double y) {
                 
                 if (Input::GetMouseFirst()) {
-                    Input::SetMouseLast({x, y});
+                    Input::SetMouseLast({(float)x, (float)y});
                     Input::SetMouseFirst(false);
                     return;
                 }
                 
-                Math::vec2 last = Input::GetMouseLast();
+                vec2 last = Input::GetMouseLast();
                 double dx = x - last.x;
                 double dy = last.y - y;
 
-                Input::SetMouseLast({x, y});
+                Input::SetMouseLast({(float)x, (float)y});
 
                 QUEUE_EVENT(Events::CursorMotionEvent, dx, dy);
 				});

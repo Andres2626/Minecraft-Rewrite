@@ -40,9 +40,11 @@ DefaultFont::DefaultFont()
 		if (i == 32)
 			x = 4;
 
+		vec2 uv = vector2f_component((float)xt, (float)yt);
+		uv = vector2f_mult_scalar(&uv, GLYPH_SIZE);
 
-		m_Glyphs[i].uvBegin = GLYPH_SIZE * vec2(xt, yt);
-		m_Glyphs[i].uvEnd = m_Glyphs[i].uvBegin + GLYPH_SIZE;
+		m_Glyphs[i].uvBegin = uv;
+		m_Glyphs[i].uvEnd = vector2f_add_scalar(&uv, GLYPH_SIZE);
 		m_Glyphs[i].advance = x;
 	}
 

@@ -22,7 +22,7 @@ namespace MC {
 			 *
 			 * TODO: improve this!
 			 */
-			Math::vec3 GetRay(float t, Math::vec3 pos, Math::vec3 dir);
+			vec3 GetRay(float t, vec3 pos, vec3 dir);
 		};
 
 

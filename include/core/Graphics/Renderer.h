@@ -4,7 +4,7 @@
 #include "BlendValue.h"
 #include "DepthValue.h"
 
-#include "Math/Math.h"
+#include <lib/gmath/gmath.h>
 
 namespace MC 
 {
@@ -33,8 +33,8 @@ namespace MC
 			static void Enable(u32t func);
 			static void Disable(u32t func);
 		public:
-			static void ClearColor(const Math::vec3 &color);
-			static void Viewport(const Math::ivec2 &pos, const Math::ivec2 &size);
+			static void ClearColor(const vec3 &color);
+			static void Viewport(const ivec2 &pos, const ivec2 &size);
 		public:
 			static void DepthFunc(const DepthValue &val);
 			static void BlendFunc(const BlendValue &sfactor, const BlendValue &dfactor);

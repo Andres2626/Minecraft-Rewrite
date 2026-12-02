@@ -4,8 +4,8 @@ ZombieModel::ZombieModel()
     : m_partOffset(0)
 {
     VertexLayout VL, IVL;
-    VL.AddAttribute<Math::vec3>(SHADER_VERTEX_BIT, sizeof(Vertex), (void*)offsetof(Vertex, pos));
-    VL.AddAttribute<Math::vec2>(SHADER_TEX_BIT, sizeof(Vertex), (void*)offsetof(Vertex, uv));
+    VL.AddAttribute<vec3>(SHADER_VERTEX_BIT, sizeof(Vertex), (void*)offsetof(Vertex, pos));
+    VL.AddAttribute<vec2>(SHADER_TEX_BIT, sizeof(Vertex), (void*)offsetof(Vertex, uv));
     IVL.AddAttribute<vec3>(5, sizeof(ZombieInstance), (void*)offsetof(ZombieInstance, pos), 1);
     IVL.AddAttribute<float>(6, sizeof(ZombieInstance), (void*)offsetof(ZombieInstance, rotY), 1);
     IVL.AddAttribute<float>(7, sizeof(ZombieInstance), (void*)offsetof(ZombieInstance, timeoff), 1);

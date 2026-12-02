@@ -5,7 +5,7 @@ Selector::Selector()
 	VertexLayout VL;
 	MeshData buff;
 
-	VL.AddAttribute<Math::vec3>(SHADER_VERTEX_BIT, sizeof(Vertex), (void*)offsetof(Vertex, pos));
+	VL.AddAttribute<vec3>(SHADER_VERTEX_BIT, sizeof(Vertex), (void*)offsetof(Vertex, pos));
 	m_Mesh = std::make_unique<Mesh>(VL);
 
 	int count = (int)buff.vertices.size();
@@ -32,8 +32,8 @@ void Selector::SetHit(const Hitresult& hit)
 
 void Selector::Render(Camera& cam, Shader* shader, float millis) 
 {
-	mat4 model = mat4(1.0f);
-	mat4 rot = mat4(1.0f);
+	mat4 model = matrix4f_identity();
+	mat4 rot = matrix4f_identity();
 
 	/*
 	 * separate the vertices of the block selector a little to avoid
@@ -41,32 +41,56 @@ void Selector::Render(Camera& cam, Shader* shader, float millis)
 	 */
 	const float s = 0.002f;
 
-
 	/*
 	 * To avoid adding the block position directly to the selector 
 	 * buffer, the model matrix is used instead to rotate and translate 
 	 * the selector to the block and the desired face.
 	 */
-	if (this->m_Hit.face == ivec3(0, 0, -1)) {
-		rot = rotate(rot, radians(-90.0f), vec3(1.0f, 0.0f, 0.0f));
-		model = translate(model, vec3(m_Hit.block) - s) * rot;
-	}
-	else if (this->m_Hit.face == ivec3(0, 0, 1)) {
-		rot = rotate(rot, radians(-90.0f), vec3(1.0f, 0.0f, 0.0f));
-		model = translate(model, vec3(m_Hit.block) + vec3(m_Hit.face) + s) * rot;
-	}
-	else if (this->m_Hit.face == ivec3(-1, 0, 0)) {
-		rot = rotate(rot, radians(90.0f), vec3(0.0f, 0.0f, 1.0f));
-		model = translate(model, vec3(m_Hit.block) - s) * rot;
-	}
-	else if (this->m_Hit.face == ivec3(1, 0, 0)) {
-		rot = rotate(rot, radians(90.0f), vec3(0.0f, 0.0f, 1.0f));
-		model = translate(model, vec3(m_Hit.block) + vec3(m_Hit.face) + s) * rot;
-	}
-	else if (this->m_Hit.face == ivec3(0, 1, 0))
-		model = translate(model, vec3(m_Hit.block) + vec3(m_Hit.face) + s) * rot;
-	else
-		model = translate(model, vec3(m_Hit.block) - s) * rot;
+    vector3f offset = vector3f_scalar(s);
+    vector3f block = vector3f_vector3i(&m_Hit.block);
+    vector3f face = vector3f_vector3i(&m_Hit.face);
+
+    if (vector3i_is_equal(&m_Hit.face, &vector3i_backward))
+    {
+        rot = matrix4f_rotate(&rot, math_rad(-90.0f), &vector3f_right);
+        vector3f pos = vector3f_sub_vec(&block, &offset);
+        model = matrix4f_translate(&model, &pos);
+        model = matrix4f_mult_mat(&model, &rot);
+    }
+    else if (vector3i_is_equal(&m_Hit.face, &vector3i_forward))
+    {
+        rot = matrix4f_rotate(&rot, math_rad(-90.0f), &vector3f_right);
+        vector3f pos = vector3f_add_vec(&block, &face);
+        pos = vector3f_add_vec(&pos, &offset);
+        model = matrix4f_translate(&model, &pos);
+        model = matrix4f_mult_mat(&model, &rot);
+    }
+    else if (vector3i_is_equal(&m_Hit.face, &vector3i_left))
+    {
+        rot = matrix4f_rotate(&rot, math_rad(90.0f), &vector3f_forward);
+        vector3f pos = vector3f_sub_vec(&block, &offset);
+        model = matrix4f_translate(&model, &pos);
+        model = matrix4f_mult_mat(&model, &rot);
+    }
+    else if (vector3i_is_equal(&m_Hit.face, &vector3i_right))
+    {
+        rot = matrix4f_rotate(&rot, math_rad(90.0f), &vector3f_forward);
+        vector3f pos = vector3f_add_vec(&block, &face);
+        pos = vector3f_add_vec(&pos, &offset);
+        model = matrix4f_translate(&model, &pos);
+        model = matrix4f_mult_mat(&model, &rot);
+    }
+    else if (vector3i_is_equal(&m_Hit.face, &vector3i_up))
+    {
+        vector3f pos = vector3f_add_vec(&block, &face);
+        pos = vector3f_add_vec(&pos, &offset);
+        model = matrix4f_translate(&model, &pos);
+    }
+    else if (vector3i_is_equal(&m_Hit.face, &vector3i_down))
+    {
+        vector3f pos = vector3f_sub_vec(&block, &offset);
+        model = matrix4f_translate(&model, &pos);
+    }
 
 	shader->SetUniform("s_M", model);
 	shader->SetUniform("s_Timer", millis);

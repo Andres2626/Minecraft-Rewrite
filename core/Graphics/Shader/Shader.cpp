@@ -40,37 +40,37 @@ namespace MC
 		}
 
 		template<>
-		ShaderUniformType Shader::GetUniformType<Math::vec2>()
+		ShaderUniformType Shader::GetUniformType<vec2>()
 		{
 			return ShaderUniformType::VEC2;
 		}
 
 		template<>
-		ShaderUniformType Shader::GetUniformType<Math::vec3>()
+		ShaderUniformType Shader::GetUniformType<vec3>()
 		{
 			return ShaderUniformType::VEC3;
 		}
 
 		template<>
-		ShaderUniformType Shader::GetUniformType<Math::vec4>()
+		ShaderUniformType Shader::GetUniformType<vec4>()
 		{
 			return ShaderUniformType::VEC4;
 		}
 
 		template<>
-		ShaderUniformType Shader::GetUniformType<Math::mat2>()
+		ShaderUniformType Shader::GetUniformType<mat2>()
 		{
 			return ShaderUniformType::MAT2;
 		}
 
 		template<>
-		ShaderUniformType Shader::GetUniformType<Math::mat3>()
+		ShaderUniformType Shader::GetUniformType<mat3>()
 		{
 			return ShaderUniformType::MAT3;
 		}
 
 		template<>
-		ShaderUniformType Shader::GetUniformType<Math::mat4>()
+		ShaderUniformType Shader::GetUniformType<mat4>()
 		{
 			return ShaderUniformType::MAT4;
 		}

@@ -7,10 +7,10 @@ Entity::Entity(Level &level)
 {
 	attr.isDead = false;
 	attr.isGround = false;
-	attr.size = vec2(0.3f, 0.9f);
-	attr.pos = vec3(0.0f, 0.0f, 0.0f);
-	attr.motion = vec3(0.0f, 0.0f, 0.0f);
-	attr.rot = vec3(0.0f, 0.0f, 0.0f);
+	attr.size = vector2f_component(0.3f, 0.9f);
+	attr.pos = vector3f_zero();
+	attr.motion = vector3f_zero();
+	attr.rot = vector3f_zero();
 	attr.box = AABB();
 	ResetPos();
 }
@@ -46,7 +46,7 @@ void Entity::Move(const vec3& pos)
 
 	attr.isGround = (oldPos.y != newPos.y) && (oldPos.y < 0.0f);
 
-	vec3 delta = newPos - oldPos;
+	vec3 delta = vector3f_sub_vec(&newPos, &oldPos);
 	if (delta.x != 0.0f)
 		attr.motion.x = 0.0f;
 
@@ -63,12 +63,12 @@ void Entity::Move(const vec3& pos)
 
 void Entity::MoveRelative(vec2 a, float speed)
 {
-	float dis = length(a);
-	float s = sin(radians(attr.rot.x));
-	float c = cos(radians(attr.rot.x));
+	float dis = vector2f_magnitude(&a);
+	float s = sin(math_rad(attr.rot.x));
+	float c = cos(math_rad(attr.rot.x));
 	if (dis >= 0.01f) {
 		dis = speed / sqrt(dis);
-		a *= dis;
+		a = vector2f_mult_scalar(&a, dis);
 		attr.motion.x += a.x * c - a.y * s;
 		attr.motion.z += a.y * c + a.x * s;
 	}
@@ -89,6 +89,7 @@ void Entity::SetPos(const vec3& newPos)
 	attr.pos = newPos;
 
 	/* Calculate new AABB */
-	attr.box = AABB({ newPos.x - attr.size.x, newPos.y - attr.size.y, newPos.z - attr.size.x },
-				    { newPos.x + attr.size.x, newPos.y + attr.size.y, newPos.z + attr.size.x });
+	vec3 p0 = vector3f_component(newPos.x - attr.size.x, newPos.y - attr.size.y, newPos.z - attr.size.x);
+	vec3 p1 = vector3f_component(newPos.x + attr.size.x, newPos.y + attr.size.y, newPos.z + attr.size.x);
+	attr.box = AABB(p0, p1);
 }

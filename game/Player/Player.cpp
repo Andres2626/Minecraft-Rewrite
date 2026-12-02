@@ -8,7 +8,7 @@
 #include <Graphics/Camera/Ray.h>
 #include <Utils/Util.h>
 
-#include <algorithm> // std::clamp
+#include <algorithm>
 
 using namespace MC;
 using namespace App;
@@ -41,11 +41,13 @@ Player::~Player()
 void Player::UpdateCamera(float alpha, float seconds)
 {
 	PROFILE_FUNCTION();
-	vec3 p1 = mix(attr.oldPos, attr.pos, alpha);
-	Cam.pos = p1;
+	vec3 p1 = vector3f_lerp(&attr.oldPos, &attr.pos, alpha);
+	Cam.vec.position = p1;
 	Cam.Update();
 
-	m_VP = Cam.GetProjection() * Cam.GetView();
+	mat4 V = Cam.GetView();
+	mat4 P = Cam.GetProjection();
+	m_VP = matrix4f_mult_mat(&P, &V);
 }
 
 void Player::Move(const vec3 &pos) 
@@ -58,24 +60,22 @@ void Player::MoveRelative(vec2 a, float speed)
 	Entity::MoveRelative(a, speed);
 }
 
-void Player::MouseMove(vec2 pos) 
+void Player::MouseMove(vec2 pos)
 {
 	/* set mouse sensibility */
-	pos *= 0.2f;
-	float y = m_MouseSwap ? -pos.y : pos.y;
-	Cam.rot += vec2(pos.x, y);
-	attr.rot += vec2(pos.x, y);
-
-	/* Block camera rotation */
-	Cam.rot.y= std::clamp(Cam.rot.y, -89.0f, 89.0f);
-	attr.rot.y = std::clamp(Cam.rot.y, -89.0f, 89.0f);
+	vec2 p = vector2f_mult_scalar(&pos, 0.2f);
+	float y = m_MouseSwap ? -p.y : p.y;
+	vec3 u = vector3f_component(p.x, y, 0.0f);
+	Cam.vec.rotation = vector3f_add_vec(&Cam.vec.rotation, &u);
+	Cam.vec.rotation.y = std::clamp(Cam.vec.rotation.y, -89.0f, 89.0f);
+	attr.rot = Cam.vec.rotation;
 }
 
 bool Player::Raycast(const vec3 &org, const vec3 &dir, Hitresult &ret)
 {
 	vec3 d = dir;
 	vec3 lpoint = org;
-	ivec3 lblock = floor(org);
+	ivec3 lblock = vector3f_floor(&org);
 	Ray camray;
 
 	for (float t = 0.0f; t < 5.0f; t += 0.1f) {
@@ -83,14 +83,15 @@ bool Player::Raycast(const vec3 &org, const vec3 &dir, Hitresult &ret)
 		vec3 equation = camray.GetRay(t, org, d);
 
 		/* impact block */
-		ivec3 blockpos = floor(equation);
+		ivec3 blockpos = vector3f_floor(&equation);
 
-		if (blockpos != lblock && (m_Level.GetBlockType(blockpos) != BlockType::AIR)) {
-			ivec3 normal = lblock - blockpos;
+		if (!vector3i_is_equal(&blockpos, &lblock) && (m_Level.GetBlockType(blockpos) != BlockType::AIR)) {
+			ivec3 normal = vector3i_sub_vec(&lblock, &blockpos);
 
 			/* obtain block face normal */
-			if (normal == ivec3(0)) {
-				vec3 ad = abs(d);
+			ivec3 z = vector3i_zero();
+			if (vector3i_is_equal(&normal, &z)) {
+				vec3 ad = vector3f_abs(&d);
 
 				if (ad.x >= ad.y && ad.x >= ad.z)
 					normal = ivec3((dir.x > 0) ? -1 : 1, 0, 0);
@@ -118,7 +119,7 @@ bool Player::Raycast(const vec3 &org, const vec3 &dir, Hitresult &ret)
 void Player::Update() 
 {
 	attr.oldPos = attr.pos;
-	vec2 a(0.0f, 0.0f);
+	vec2 a = vector2f_component(0.0f, 0.0f);
 	float hspeed;
 
 	if (Input::IsKeyPressed(MC_KEY_R))
@@ -170,19 +171,20 @@ void Player::SetPos(const vec3 &newPos)
 {
 	/* Set player vectors */
 	attr.pos = newPos;
-	Cam.pos = newPos;
+	Cam.vec.position = newPos;
 
 	/* Calculate new AABB */
-	attr.box = AABB({ newPos.x - attr.size.x, newPos.y - attr.size.y, newPos.z - attr.size.x },
-		            { newPos.x + attr.size.x, newPos.y + attr.size.y, newPos.z + attr.size.x });
+	vec3 p0 = vector3f_component(newPos.x - attr.size.x, newPos.y - attr.size.y, newPos.z - attr.size.x);
+	vec3 p1 = vector3f_component(newPos.x + attr.size.x, newPos.y + attr.size.y, newPos.z + attr.size.x);
+	attr.box = AABB(p0, p1);
 
 	Cam.Update();
 }
 
 void Player::UpdateRayCast()
 {
-	vec3 ray = Cam.front;
-	vec3 org = Cam.pos;
+	vec3 ray = Cam.vec.front;
+	vec3 org = Cam.vec.position;
 	m_RayState = Raycast(org, ray, m_HitResult);
 }
 
@@ -190,7 +192,7 @@ void Player::RenderPick(float time)
 {
 	PROFILE_FUNCTION();
 	m_Shader->Bind();
-	m_Shader->SetUniform("s_VP", Cam.GetProjection() * Cam.GetView());
+	m_Shader->SetUniform("s_VP", m_VP);
 
 	if (!m_RayState)
 		return;
@@ -210,8 +212,10 @@ void Player::Pick()
 	bool right = Input::IsMouseButtonPressed(MC_MOUSE_BUTTON_2);
 
 	/* Avoid click spam */
-	if (left && !m_MouseLeft)
-		m_Level.SetTile(m_HitResult.block + m_HitResult.face, m_SelectedBlock); /* set block */
+	if (left && !m_MouseLeft) {
+		ivec3 u = vector3i_add_vec(&m_HitResult.block, &m_HitResult.face);
+		m_Level.SetTile(u, m_SelectedBlock); /* set block */
+	}
 
 	if (right && !m_MouseRight)
 		m_Level.DestroyBlock(m_HitResult.block);

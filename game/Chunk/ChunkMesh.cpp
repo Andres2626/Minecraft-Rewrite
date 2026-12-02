@@ -17,9 +17,9 @@ static void InitVertexLayout()
 	if (s_VLInitialized)
 		return;
 
-	s_VL.AddAttribute<Math::vec3>(SHADER_VERTEX_BIT, sizeof(Vertex), (void*)offsetof(Vertex, pos));
-	s_VL.AddAttribute<Math::vec3>(SHADER_COLOR_BIT, sizeof(Vertex), (void*)offsetof(Vertex, color));
-	s_VL.AddAttribute<Math::vec2>(SHADER_TEX_BIT, sizeof(Vertex), (void*)offsetof(Vertex, uv));
+	s_VL.AddAttribute<vec3>(SHADER_VERTEX_BIT, sizeof(Vertex), (void*)offsetof(Vertex, pos));
+	s_VL.AddAttribute<vec3>(SHADER_COLOR_BIT, sizeof(Vertex), (void*)offsetof(Vertex, color));
+	s_VL.AddAttribute<vec2>(SHADER_TEX_BIT, sizeof(Vertex), (void*)offsetof(Vertex, uv));
 	s_VL.AddAttribute<float>(SHADER_BRIG_BIT, sizeof(Vertex), (void*)offsetof(Vertex, brig));
 
 	s_VLInitialized = true;
@@ -53,8 +53,7 @@ void ChunkMesh::Build(Level *lev, const vec3 &pos)
 			for (int cz = 0; cz < CHUNK_XYZ; cz++) {
 
 				/* convert chunk position to global position */
-				ivec3 p((pos.x * CHUNK_XYZ) + cx, (pos.y * CHUNK_XYZ) + cy,
-					(pos.z * CHUNK_XYZ) + cz);
+				ivec3 p = vector3i_component((int)(pos.x * CHUNK_XYZ) + cx, (int)(pos.y * CHUNK_XYZ) + cy, (int)(pos.z * CHUNK_XYZ) + cz); 
 
 				BlockType ty = lev->GetBlockType(p);
 				Block& blk = BlockManager::GetBlockType(ty);
@@ -68,7 +67,7 @@ void ChunkMesh::Build(Level *lev, const vec3 &pos)
 				if (lev->IsSolidTile(p)) {
 					for (int i = 0; i < 6; i++) {
 						const ivec3& normal = model.GetBlockFaceNormals((Face)i);
-						if (!lev->IsSolidTile(p + normal))
+						if (!lev->IsSolidTile(vector3i_add_vec(&p, &normal)))
 							AddFace(lev, buff, p, (Face)i, blk);
 					}
 				}
@@ -137,17 +136,27 @@ void ChunkMesh::AddFace(Level *lev, MeshData &buff, const ivec3 &fpos, Face f, B
 		return;
 	}
 
+	vec2 u0 = vector2f_component(0, UV_COORD);
+	vec2 u1 = vector2f_component(UV_COORD, UV_COORD);
+	vec2 u2 = vector2f_component(UV_COORD, 0);
+	ivec3 face = fpos;
+	vec3 fc = vector3f_vector3i(&face);
+	vec3 p0 = vector3f_vector3i(&quad[0]);
+	vec3 p1 = vector3f_vector3i(&quad[1]);
+	vec3 p2 = vector3f_vector3i(&quad[2]);
+	vec3 p3 = vector3f_vector3i(&quad[3]);
+
 	vec2 uvs[] = {
-		uv + vec2(0, UV_COORD),
-		uv + vec2(UV_COORD, UV_COORD),
-		uv + vec2(UV_COORD, 0),
+		vector2f_add_vec(&uv, &u0),
+		vector2f_add_vec(&uv, &u1),
+		vector2f_add_vec(&uv, &u2),
 		uv
 	};
 
-	Vertex v0 = { quad[0] + fpos, vec3(1.0f), uvs[0], br };
-	Vertex v1 = { quad[1] + fpos, vec3(1.0f), uvs[1], br };
-	Vertex v2 = { quad[2] + fpos, vec3(1.0f), uvs[2], br };
-	Vertex v3 = { quad[3] + fpos, vec3(1.0f), uvs[3], br };
+	Vertex v0 = { vector3f_add_vec(&p0, &fc), vector3f_scalar(1.0f), uvs[0], br };
+	Vertex v1 = { vector3f_add_vec(&p1, &fc), vector3f_scalar(1.0f), uvs[1], br };
+	Vertex v2 = { vector3f_add_vec(&p2, &fc), vector3f_scalar(1.0f), uvs[2], br };
+	Vertex v3 = { vector3f_add_vec(&p3, &fc), vector3f_scalar(1.0f), uvs[3], br };
 
 	MeshFactory::AddQuad(buff, v0, v1, v2, v3);
 	MeshFactory::AddIndices(buff, count);

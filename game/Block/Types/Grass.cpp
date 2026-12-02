@@ -23,12 +23,13 @@ GrassBlock::~GrassBlock()
 
 void GrassBlock::Update(Level *lev, const ivec3 &pos, Random &random)
 {
-    Block::Update(lev, pos, random);
+    ivec3 p0 = pos;
+    Block::Update(lev, p0, random);
 
     if (lev->IsLit(pos)) {
         for (int i = 0; i < 4; ++i) {
-            vec3 tp = { random.NextInt(3) - 1, random.NextInt(5) - 3, random.NextInt(3) - 1 };
-            tp += pos;
+            ivec3 tp = vector3i_component(random.NextInt(3) - 1, random.NextInt(5) - 3, random.NextInt(3) - 1);
+            tp = vector3i_add_vec(&tp, &p0);
 
             if (lev->GetBlockType(tp) == BlockType::DIRT && lev->IsLit(tp))
                 lev->SetTile(tp, BlockType::GRASS);

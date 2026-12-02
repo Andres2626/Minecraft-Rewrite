@@ -9,7 +9,7 @@
 
 using namespace MC;
 using namespace Graphics;
-using namespace Math;
+
 
 class Selector 
 {

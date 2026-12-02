@@ -1,8 +1,6 @@
 #pragma once
-#include <Math/Math.h>
 
-using namespace MC;
-using namespace Math;
+#include <lib/gmath/gmath.h>
 
 struct Hitresult 
 {

@@ -36,15 +36,16 @@ void ZombieRenderer::Render(Level &lev, Texture& tex, Player &player, float alph
 	 */
 	m_Shader->Bind();
 	m_Shader->SetUniform("s_VP", player.GetVP());
-	m_Shader->SetUniform("s_cpos", player.Cam.pos);
+	m_Shader->SetUniform("s_cpos", player.Cam.vec.position);
 	m_Shader->SetUniform("s_seconds", (float)fmod(seconds, 2 * M_PI));
 	
 	m_Instances.clear();
 
 	for (auto& z : m_Entities->Get<Zombie>()) {
 		if (player.Cam.InFrustum(z->attr.box)) {
-			vec3 p1 = mix(z->attr.oldPos, z->attr.pos, alpha);
-			m_Instances.push_back({ p1, z->rot + 180.0f, z->timeoff, z->attr.speed, lev.GetBrigthness(z->attr.pos) });
+			vec3 p1 = vector3f_lerp(&z->attr.oldPos, &z->attr.pos, alpha);
+			ivec3 u = vector3i_vector3f(&z->attr.pos);
+			m_Instances.push_back({ p1, z->rot + 180.0f, z->timeoff, z->attr.speed, lev.GetBrigthness(u) });
 		}
 	}
 
