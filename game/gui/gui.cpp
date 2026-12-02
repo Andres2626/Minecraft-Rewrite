@@ -65,10 +65,12 @@ void gui::Render(Texture *tex)
 
 	m_Shader->Bind();
     
-	glm::mat4 VM = glm::mat4(1.0f);
-	VM = translate(VM, { 0.0f, 0.0f, -200.0f });
-	m_Shader->SetUniform("s_VP", m_Cam->GetProjection() * VM);
-	m_Shader->SetUniform("s_M", glm::mat4(1.0f));
+	mat4 VM = matrix4f_identity();
+	mat4 P = m_Cam->GetProjection();
+	vec3 p = vector3f_component(0.0f, 0.0f, -200.0f);
+	VM = matrix4f_translate(&VM, &p);
+	m_Shader->SetUniform("s_VP", matrix4f_mult_mat(&P, &VM));
+	m_Shader->SetUniform("s_M", matrix4f_identity());
 	
 	m_Renderer.Begin();
 	BuildCrossHair();

@@ -7,7 +7,6 @@
 #include "Player/Player.h"
 #include "Font/DefaultFont.h"
 
-#include <Math/Math.h>
 #include <Graphics/Renderer.h>
 #include <Graphics/Renderer2D.h>
 #include <Graphics/Camera/OrthographicCamera.h>
@@ -15,11 +14,12 @@
 #include <Graphics/MeshFactory.h>
 #include <Graphics/Texture.h>
 
+#include <lib/gmath/gmath.h>
+
 #include <memory>
 
 using namespace MC;
 using namespace Graphics;
-using namespace Math;
 
 class gui
 {

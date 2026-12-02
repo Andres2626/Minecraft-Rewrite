@@ -11,7 +11,7 @@ namespace MC
 {
 	namespace Utils 
 	{
-		unsigned char* decompress(const void *in, size_t in_size, size_t *out)
+		unsigned char *decompress(const void *in, size_t in_size, size_t *out)
 		{
 			z_stream inflate_s;
 			size_t max_size = 1024 * 1024 * 1024;
@@ -88,13 +88,13 @@ namespace MC
 			return output;
 		}
 		
-		unsigned char* compress(const void* input, size_t in_size, size_t* out)
+		unsigned char *compress(const void *input, size_t in_size, size_t* out)
 		{
 			z_stream deflate_s;
 			int window_bits = 15 + 16;
 			int mem_level = 8;
 			size_t out_size = in_size * 2;
-			unsigned char* output = NULL;
+			unsigned char *output = NULL;
 			size_t total = 0;
 			int ret = 0;
 			

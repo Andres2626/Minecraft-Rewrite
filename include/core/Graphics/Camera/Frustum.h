@@ -1,7 +1,8 @@
 #pragma once
 #include "common.h"
-#include "Math/Math.h"
 #include "Physics/AABB.h"
+
+#include <lib/gmath/gmath.h>
 
 namespace MC 
 {
@@ -16,12 +17,12 @@ namespace MC
 			Frustum() = default;
 			~Frustum() = default;
 		public:
-			void Calculate(const Math::mat4 &proj, const Math::mat4 &view);
+			void Calculate(const mat4 &proj, const mat4 &view);
 		public:
-			bool PointInside(Math::vec3 pos);
+			bool PointInside(vec3 pos);
 			bool CubeInside(Physics::AABB &aabb);
 			bool CubeFullyInside(Physics::AABB &aabb);
-			bool SphereInside(Math::vec3 pos, float r);
+			bool SphereInside(vec3 pos, float r);
 		};
 
 	}

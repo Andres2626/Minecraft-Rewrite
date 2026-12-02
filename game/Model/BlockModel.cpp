@@ -44,13 +44,13 @@ static std::array<ivec3, 4> top = {
 	ivec3(1, 1, 0)
 };
 
-glm::ivec3 FaceNormals[] = {
-	{ 0, 0, -1 },
-	{ 0, 0, 1 },
-	{ -1, 0, 0 },
-	{ 1, 0, 0 },
-	{ 0, -1, 0 },
-	{ 0, 1, 0 }
+ivec3 FaceNormals[] = {
+	vector3i_backward,
+	vector3i_forward,
+	vector3i_left,
+	vector3i_right,
+	vector3i_down,
+	vector3i_up,
 };
 
 BlockModel::BlockModel()
@@ -98,6 +98,8 @@ ivec3 *BlockModel::GetBlockFace(Face f) const
 		mc_assert(false, "invalid block face");
 		break;
 	}
+
+	return NULL;
 }
 
 ivec3 &BlockModel::GetBlockFaceNormals(Face f) const

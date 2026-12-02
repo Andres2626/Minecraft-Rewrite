@@ -14,12 +14,12 @@ namespace MC
 			float far;
 			float fov;
 		public:
-			PerspectiveCamera(Math::vec3 pos);
+			PerspectiveCamera(vec3 pos);
 			~PerspectiveCamera();
 		public:
 			void Update();
 		public:
-			Math::mat4 GetProjection() const;
+			mat4 GetProjection() const;
 		};
 	}
 }

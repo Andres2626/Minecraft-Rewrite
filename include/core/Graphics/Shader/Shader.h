@@ -2,12 +2,13 @@
 #include "Shaderflags.h"
 
 #include "common.h"
-#include "Math/Math.h"
 #include "Utils/Util.h"
 #include "Utils/Error.h"
 #include "Utils/NonCopyable.h"
 
 #include "Graphics/GL/GL.h"
+
+#include <lib/gmath/gmath.h>
 
 namespace MC 
 {
@@ -85,21 +86,21 @@ namespace MC
 		ShaderUniformType MC_API Shader::GetUniformType<float>();
 
 		template<>
-		ShaderUniformType MC_API Shader::GetUniformType<Math::vec2>();
+		ShaderUniformType MC_API Shader::GetUniformType<vec2>();
 
 		template<>
-		ShaderUniformType MC_API Shader::GetUniformType<Math::vec3>();
+		ShaderUniformType MC_API Shader::GetUniformType<vec3>();
 
 		template<>
-		ShaderUniformType MC_API Shader::GetUniformType<Math::vec4>();
+		ShaderUniformType MC_API Shader::GetUniformType<vec4>();
 
 		template<>
-		ShaderUniformType MC_API Shader::GetUniformType<Math::mat2>();
+		ShaderUniformType MC_API Shader::GetUniformType<mat2>();
 
 		template<>
-		ShaderUniformType MC_API Shader::GetUniformType<Math::mat3>();
+		ShaderUniformType MC_API Shader::GetUniformType<mat3>();
 
 		template<>
-		ShaderUniformType MC_API Shader::GetUniformType<Math::mat4>();
+		ShaderUniformType MC_API Shader::GetUniformType<mat4>();
 	}
 }

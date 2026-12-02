@@ -5,7 +5,8 @@
 #include "Utils/Error.h"
 #include "Utils/NonCopyable.h"
 #include "Utils/NonMovable.h"
-#include "Math/Math.h"
+
+#include <lib/gmath/gmath.h>
 
 namespace MC 
 {

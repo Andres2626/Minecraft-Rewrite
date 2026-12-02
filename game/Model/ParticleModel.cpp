@@ -3,7 +3,7 @@
 ParticleModel::ParticleModel()
 {
 	VertexLayout VL, IVL;
-	VL.AddAttribute<Math::vec3>(SHADER_VERTEX_BIT, sizeof(Vertex), (void*)offsetof(Vertex, pos));
+	VL.AddAttribute<vec3>(SHADER_VERTEX_BIT, sizeof(Vertex), (void*)offsetof(Vertex, pos));
 	IVL.AddAttribute<vec3>(5, sizeof(ParticleInstance), (void*)offsetof(ParticleInstance, pos), 1);
 	IVL.AddAttribute<u32t>(6, sizeof(ParticleInstance), (void*)offsetof(ParticleInstance, tex), 1);
 	IVL.AddAttribute<vec2>(7, sizeof(ParticleInstance), (void*)offsetof(ParticleInstance, texOffset), 1);

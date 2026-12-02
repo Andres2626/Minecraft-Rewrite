@@ -25,14 +25,14 @@ namespace MC
 
 		void OrthographicCamera::Update()
 		{
-			front = { 0.0f, 0.0f, -1.0f };
-			right = { 1.0f, 0.0f, 0.0f };
-			up = { 0.0f, 1.0f, 0.0f };
+			vec.front = vector3f_backward;
+			vec.right = vector3f_right;
+			vec.up = vector3f_up;
 		}
 
-		Math::mat4 OrthographicCamera::GetProjection() const
+		mat4 OrthographicCamera::GetProjection() const
 		{
-			return Math::ortho(zleft, zright, zbottom, ztop, znear, zfar);
+			return matrix4f_ortho(zleft, zright, zbottom, ztop, znear, zfar);
 		}
 	}
 }

@@ -2,13 +2,14 @@
 
 #include <Graphics/Font/IFont.h>
 #include <Graphics/Texture.h>
-#include <Math/Math.h>
+
+#include <lib/gmath/gmath.h>
 
 #include <array>
 
 using namespace MC;
 using namespace Graphics;
-using namespace Math;
+
 
 class DefaultFont : public IFont
 {

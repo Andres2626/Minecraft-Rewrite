@@ -118,13 +118,13 @@ namespace MC
 				glDisable(func);
 		}
 
-		void Renderer::ClearColor(const Math::vec3 &color) 
+		void Renderer::ClearColor(const vec3 &color) 
 		{
 			if (s_Init)
 				glClearColor(color.x, color.y, color.z, 1.0f);
 		}
 
-		void Renderer::Viewport(const Math::ivec2 &pos, const Math::ivec2 &size) 
+		void Renderer::Viewport(const ivec2 &pos, const ivec2 &size) 
 		{
 			if (s_Init)
 				glViewport(pos.x, pos.y, size.x, size.y);

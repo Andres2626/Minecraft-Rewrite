@@ -2,17 +2,16 @@
 
 #include "Model/IModel.h"
 
-#include <Math/Math.h>
-
 #include <unordered_map>
 #include <vector>
 
+#include <lib/gmath/gmath.h>
+
 using namespace MC;
-using namespace Math;
 
 struct StaticBlockInstance
 {
-	vec3 pos;
+	ivec3 pos;
 	float brightness;
 };
 

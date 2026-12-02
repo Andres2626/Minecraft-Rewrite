@@ -3,9 +3,10 @@
 #include <Graphics/Renderer.h>
 
 Cube::Cube(vec2 uv)
-	: m_UV(uv), pos(0.0f), rot(0.0f)
+	: m_UV(uv)
 {
-
+	pos = vector3f_zero();
+	rot = vector3f_zero();
 }
 
 Cube::~Cube()
@@ -31,7 +32,7 @@ void Cube::PushQuad(vec3 p0, vec3 p1, vec3 p2, vec3 p3, vec2 uv0, vec2 uv1, Mesh
 
 void Cube::AddBox(vec3 start, vec3 size, MeshData &data)
 {
-	vec3 end = start + size;
+	vec3 end = vector3f_add_vec(&start, &size);
 	float w = size.x;
 	float h = size.y;
 	float d = size.z;

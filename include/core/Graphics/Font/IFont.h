@@ -3,7 +3,7 @@
 
 #include "../Texture.h"
 
-#include "Math/Math.h"
+#include <gmath/gmath.h>
 
 namespace MC 
 {
@@ -12,8 +12,8 @@ namespace MC
 		
         struct Glyph
         {
-            Math::vec2 uvBegin;
-            Math::vec2 uvEnd;
+            vec2 uvBegin;
+            vec2 uvEnd;
             int advance;
         };
 

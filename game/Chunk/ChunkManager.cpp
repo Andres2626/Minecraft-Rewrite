@@ -19,7 +19,7 @@ void ChunkManager::Create()
 {
 	/* avoid set model matrix every frame */
 	m_Shader->Bind();
-	m_Shader->SetUniform("s_M", mat4(1.0f));
+	m_Shader->SetUniform("s_M", matrix4f_identity());
 
 	auto ab = m_Level->GetSize();
 	for (int cx = 0; cx < ab.x / CHUNK_XYZ; cx++) {
@@ -101,7 +101,7 @@ void ChunkManager::Tick()
 
 void ChunkManager::MarkDirty(const ivec3 &blockpos)
 {
-	ivec3 chunk = blockpos / CHUNK_XYZ;
+	ivec3 chunk = vector3i_div_scalar(&blockpos, CHUNK_XYZ);
 
 	AddDirtyChunk(chunk);
 
@@ -111,17 +111,17 @@ void ChunkManager::MarkDirty(const ivec3 &blockpos)
 
 	/* add adjacent chunks if block is a border  */
 	if (lx == 0)
-		AddDirtyChunk(chunk + ivec3(-1, 0, 0));
+		AddDirtyChunk(vector3i_add_vec(&chunk, &vector3i_left));
 	if (lx == (CHUNK_XYZ - 1))
-		AddDirtyChunk(chunk + ivec3(1, 0, 0));
+		AddDirtyChunk(vector3i_add_vec(&chunk, &vector3i_right));
 	if (ly == 0)
-		AddDirtyChunk(chunk + ivec3(0, -1, 0));
+		AddDirtyChunk(vector3i_add_vec(&chunk, &vector3i_down));
 	if (ly == (CHUNK_XYZ - 1))
-		AddDirtyChunk(chunk + ivec3(0, 1, 0));
+		AddDirtyChunk(vector3i_add_vec(&chunk, &vector3i_up));
 	if (lz == 0)
-		AddDirtyChunk(chunk + ivec3(0, 0, -1));
+		AddDirtyChunk(vector3i_add_vec(&chunk, &vector3i_backward));
 	if (lz == (CHUNK_XYZ - 1))
-		AddDirtyChunk(chunk + ivec3(0, 0, 1));
+		AddDirtyChunk(vector3i_add_vec(&chunk, &vector3i_forward));
 }
 
 void ChunkManager::AddDirtyChunk(const ivec3& chunkpos)

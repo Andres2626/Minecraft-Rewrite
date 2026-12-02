@@ -37,7 +37,7 @@ Minecraft::Minecraft()
 	DownloadAssets();
 
 	m_Timer = std::make_unique<Timer>();
-	m_WinSize = { m_Props.width, m_Props.height };
+	m_WinSize = vector2f_component((float)m_Props.width, (float)m_Props.height);
     
 	/* Set window icon */
 	const char *errmsg = {};
@@ -167,15 +167,15 @@ void Minecraft::OnKey(KeyboardButtonEvent &ev)
 void Minecraft::OnResize(WindowResizeEvent &ev)
 {
 	PROFILE_FUNCTION();
-	m_WinSize = { ev.width, ev.height };
-	Renderer::Viewport({ 0, 0 }, m_WinSize);
+	m_WinSize = vector2f_component((float)ev.width, (float)ev.height);
+	Renderer::Viewport(vector2i_zero(), vector2i_vector2f(&m_WinSize));
 	m_Player->Cam.aspect = (float)m_WinSize.x / (float)m_WinSize.y;
 }
 
 void Minecraft::OnCursorMove(CursorMotionEvent &ev)
 {
 	PROFILE_FUNCTION();
-	m_Player->MouseMove({ ev.dx, ev.dy });
+	m_Player->MouseMove(vector2f_component((float)ev.dx, (float)ev.dy));
 }
 
 void Minecraft::OnEvent(Event& ev)
@@ -221,7 +221,6 @@ void Minecraft::OnTick()
 	ChunkManager *cm = m_Level->GetChunkManager();
 	m_GUI->OnTick(ctx.FPS, cm->GetChunkUpdates());
 	
-
 #if defined(MC_ENABLE_PROFILER)
 	mc_trace("====================PROFILER RESUTLS====================");
 	mc_trace("FPS: {}  UPS: {}  ms per frame: {}", ctx.FPS, ctx.UPS, 1000.0f / ctx.FPS);

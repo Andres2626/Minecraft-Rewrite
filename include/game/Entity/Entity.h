@@ -1,13 +1,14 @@
 #pragma once
 
 #include <Physics/AABB.h>
-#include <Math/Math.h>
 #include <Graphics/Shader/Shader.h>
+
+#include <lib/gmath/gmath.h>
 
 class Level;
 
 using namespace MC;
-using namespace Math;
+
 using namespace Physics;
 using namespace Graphics;
 
@@ -21,7 +22,7 @@ struct EntityAttributes
 	vec3 pos;
 	vec3 oldPos;
 	vec3 motion;
-	vec2 rot;
+	vec3 rot;
 	AABB box;
 };
 

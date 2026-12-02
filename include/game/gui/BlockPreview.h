@@ -9,13 +9,13 @@
 #include <Graphics/MeshFactory.h>
 #include <Graphics/Shader/ShaderManager.h>
 #include <Graphics/Texture.h>
-#include <Math/Math.h>
+
+#include <lib/gmath/gmath.h>
 
 #include <memory>
 
 using namespace MC;
 using namespace Graphics;
-using namespace Math;
 
 class BlockPreview
 {

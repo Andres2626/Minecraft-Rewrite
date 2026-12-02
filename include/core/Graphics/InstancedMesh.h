@@ -4,8 +4,9 @@
 #include "Mesh.h"
 #include "Renderer.h"
 
-#include "Math/Math.h"
 #include "Utils/Util.h"
+
+#include <lib/gmath/gmath.h>
 
 namespace MC 
 {

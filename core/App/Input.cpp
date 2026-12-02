@@ -21,7 +21,7 @@ namespace MC
         static double s_dx;
         static double s_dy;     
         static bool s_MouseFirst;
-        static Math::vec2 s_MouseLast;
+        static vec2 s_MouseLast;
 
         /* event destroy handling TODO: improve this! */
         static u32t s_KeyID;
@@ -119,7 +119,7 @@ namespace MC
             s_MouseFirst = first;
         }
         
-        void Input::SetMouseLast(const Math::vec2& last)
+        void Input::SetMouseLast(const vec2 &last)
         {
             s_MouseLast = last;
         }
@@ -129,7 +129,7 @@ namespace MC
 			return s_MouseFirst;
 		}
 
-		Math::vec2 Input::GetMouseLast()
+		vec2 Input::GetMouseLast()
 		{
 			return s_MouseLast;
 		}

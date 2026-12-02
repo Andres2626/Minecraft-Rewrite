@@ -16,7 +16,6 @@
 #include <string>
 
 using namespace MC;
-using namespace Math;
 using namespace Physics;
 using namespace Graphics;
 

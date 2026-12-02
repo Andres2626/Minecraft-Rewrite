@@ -7,10 +7,11 @@ namespace MC
 	namespace Graphics 
 	{
 
-		Math::vec3 Ray::GetRay(float step, Math::vec3 pos, Math::vec3 dir) 
+		vec3 Ray::GetRay(float step, vec3 pos, vec3 dir) 
 		{
 			/* calculate parametric equation of the camera */
-			return pos + dir * step;
+			vec3 d = vector3f_mult_scalar(&dir, step);
+			return vector3f_add_vec(&pos, &d);
 		}
 	}
 }

@@ -8,7 +8,7 @@ namespace MC
 {
 	namespace Physics 
 	{
-		AABB::AABB(const Math::vec3 &p0, const Math::vec3 &p1) 
+		AABB::AABB(const vec3 &p0, const vec3 &p1) 
 		{
 			this->p0 = p0;
 			this->p1 = p1;
@@ -20,10 +20,10 @@ namespace MC
 
 		}
 
-		AABB AABB::Expand(const Math::vec3 &pos) 
+		AABB AABB::Expand(const vec3 &pos) 
 		{
-			Math::vec3 _p0 = this->p0;
-			Math::vec3 _p1 = this->p1;
+			vec3 _p0 = this->p0;
+			vec3 _p1 = this->p1;
 
 			if (pos.x < 0.0f)
 				_p0.x += pos.x;
@@ -43,10 +43,10 @@ namespace MC
 			return AABB(_p0, _p1);
 		}
 
-		AABB AABB::Grow(const Math::vec3 &pos) 
+		AABB AABB::Grow(const vec3 &pos) 
 		{
-			Math::vec3 _p0 = this->p0 - pos;
-			Math::vec3 _p1 = this->p1 + pos;
+			vec3 _p0 = vector3f_sub_vec(&p0, &pos);
+			vec3 _p1 = vector3f_add_vec(&p1, &pos);
 			return AABB(_p0, _p1);
 		}
 
@@ -117,19 +117,19 @@ namespace MC
 
 		bool AABB::Intersects(const AABB &other) 
 		{
-			bool x0 = other.p1.x > this->p0.x;
-			bool x1 = other.p0.x < this->p1.x;
-			bool y0 = other.p1.y > this->p0.y;
-			bool y1 = other.p0.y < this->p1.y;
-			bool z0 = other.p1.z > this->p0.z;
-			bool z1 = other.p0.z < this->p1.z;
+			bool x0 = other.p1.x > p0.x;
+			bool x1 = other.p0.x < p1.x;
+			bool y0 = other.p1.y > p0.y;
+			bool y1 = other.p0.y < p1.y;
+			bool z0 = other.p1.z > p0.z;
+			bool z1 = other.p0.z < p1.z;
 			return x0 && x1 && y0 && y1 && z0 && z1;
 		}
 
-		void AABB::Move(const Math::vec3 &pos) 
+		void AABB::Move(const vec3 &pos) 
 		{
-			this->p0 += pos;
-			this->p1 += pos;
+			p0 = vector3f_add_vec(&p0, &pos);
+			p1 = vector3f_add_vec(&p1, &pos);
 		}
 	}
 }

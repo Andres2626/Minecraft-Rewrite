@@ -20,12 +20,12 @@ void ModelManager::Init()
 
 void ModelManager::Register(ModelType type, std::unique_ptr<IModel> model)
 {
-	mc_assert((u32t)type < (u32)ModelType::END, "invalid model type");
+	mc_assert((u32t)type < (u32t)ModelType::END, "invalid model type");
 	m_Models[(u32t)type] = std::move(model);
 }
 
 IModel &ModelManager::GetModelType(ModelType type) 
 { 
-	mc_assert((u32t)type < (u32)ModelType::END, "invalid model type");
+	mc_assert((u32t)type < (u32t)ModelType::END, "invalid model type");
 	return *m_Models[(int)type]; 
 }

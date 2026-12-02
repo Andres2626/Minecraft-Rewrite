@@ -14,7 +14,6 @@
 
 using namespace MC;
 using namespace Graphics;
-using namespace Math;
 using namespace Physics;
 
 class Level;

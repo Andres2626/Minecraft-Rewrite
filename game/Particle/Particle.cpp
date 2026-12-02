@@ -9,11 +9,12 @@ Particle::Particle(Level &level, const vec3 &pos, const vec3 &motion, u32t tex)
 	: Entity(level)
 {
 	m_Tex = tex;
-	SetSize({ 0.2f, 0.2f });
+	SetSize(vector2f_component(0.2f, 0.2f));
 	attr.heightOffset = attr.size.y / 2.0f;
 
 	SetPos(pos);
-	attr.motion = motion + vec3((NormRand() * 2.0f - 1.0f) * 0.4f);
+	vec3 u = vector3f_scalar((NormRand() * 2.0f - 1.0f) * 0.4f);
+	attr.motion = vector3f_add_vec(&motion, &u);
 	attr.speed = (NormRand() + NormRand() + 1.0f) * 0.15f;
 
 	float distance = sqrt(attr.motion.x * attr.motion.x + attr.motion.y * attr.motion.y + attr.motion.z * attr.motion.z);
@@ -37,7 +38,7 @@ void Particle::Update()
 	attr.motion.y -= 0.06f;
 
 	Move(attr.motion);
-	attr.motion *= 0.98f;
+	attr.motion = vector3f_mult_scalar(&attr.motion, 0.98f);
 
 	if (attr.isGround) {
 		attr.motion.x *= 0.7f;

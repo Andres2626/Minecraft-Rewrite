@@ -6,15 +6,15 @@ namespace MC
 {
 	namespace Graphics
 	{
-		PerspectiveCamera::PerspectiveCamera(Math::vec3 pos)
+		PerspectiveCamera::PerspectiveCamera(vec3 position)
 			: Camera(), aspect(0.0f), near(0.0f), far(0.0f), fov(0.0f)
 		{
 			m_Frustum = std::make_unique<Frustum>();
-			this->pos = pos;
-			right = Math::vec3(0.0f);
-			up = Math::vec3(0.0f);
-			rot = Math::vec3(0.0f);
-			front = Math::vec3(0.0f);
+			vec.position = position;
+			vec.right = vector3f_zero();
+			vec.up = vector3f_zero();
+			vec.rotation = vector3f_zero();
+			vec.front = vector3f_zero();
 		}
 
 		PerspectiveCamera::~PerspectiveCamera()
@@ -24,19 +24,23 @@ namespace MC
 
 		void PerspectiveCamera::Update()
 		{
-			front = Math::normalize(Math::vec3(cos(Math::radians(rot.x)) * cos(Math::radians(rot.y)),
-				                   sin(Math::radians(rot.y)),
-				                   sin(Math::radians(rot.x)) * cos(Math::radians(rot.y))));
+			vec3 f = vector3f_component(cos(math_rad(vec.rotation.y)) * cos(math_rad(vec.rotation.x)),
+				                        sin(math_rad(vec.rotation.y)),
+				                        cos(math_rad(vec.rotation.y)) * sin(math_rad(vec.rotation.x)));
+			vec.front = vector3f_normalize(&f);
 
-			right = Math::normalize(Math::cross(front, { 0.0f, 1.0f, 0.0f }));
-			up = Math::normalize(Math::cross(right, front));
+			vec3 r = vector3f_cross(&vec.front, &vector3f_up);
+			vec.right = vector3f_normalize(&r);
+
+			vec3 u = vector3f_cross(&vec.right, &vec.front);
+			vec.up = vector3f_normalize(&u);
 
 			m_Frustum->Calculate(GetProjection(), GetView());
 		}
 
-		Math::mat4 PerspectiveCamera::GetProjection() const
+		mat4 PerspectiveCamera::GetProjection() const
 		{
-			return Math::perspective(fov, aspect, near, far);
+			return matrix4f_perspective(fov, aspect, near, far);
 		}
 	}
 }

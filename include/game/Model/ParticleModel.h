@@ -8,7 +8,7 @@
 #include <memory>
 
 using namespace MC;
-using namespace Math;
+
 using namespace Graphics;
 
 struct ParticleInstance
