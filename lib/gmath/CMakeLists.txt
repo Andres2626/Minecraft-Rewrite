@@ -10,8 +10,7 @@ file(GLOB_RECURSE GMATHINCS CONFIGURE_DEPENDS ${GMATHINCDIR}/*.h)
 source_group(TREE ${CMAKE_SOURCE_DIR}/lib/gmath PREFIX "src" FILES ${GMATHSRCS})
 source_group(TREE ${GMATHINCDIR} PREFIX "include\\gmath" FILES ${GMATHINCS})
 
-# File for GLAD library
-add_library(gmath STATIC matrix2.c matrix3.c matrix4.c vector2.c vector3.c vector4.c transforms.c util.c)
+add_library(gmath STATIC ${GMATHSRCS})
 
 # include directory
 target_include_directories(gmath PRIVATE ${INCDIR})
