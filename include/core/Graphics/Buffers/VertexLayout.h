@@ -1,10 +1,10 @@
 #pragma once
 
+#include "common.h"
+
 #include "VertexTraits.h"
 
-#include "Log/Log.h"
-
-#include "common.h"
+#include <vector>
 
 namespace MC 
 {

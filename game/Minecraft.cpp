@@ -2,6 +2,8 @@
 
 #include <Utils/Profiler.h>
 
+#include <lib/logger/log.h>
+
 static bool mouseswap = 0.0f;
 
 GameProperties GlobalGP;
@@ -44,8 +46,8 @@ Minecraft::Minecraft()
 	Image wico;
 	bool load = wico.LoadFromFile("/Internal/win_icon.png", &errmsg);
 	if (!load) {
-		mc_error("error loading image. internal error {}", errmsg);
-		mc_fatal("failed to open window icon: \"{}\"", wico.path);
+		mc_error("error loading image. internal error %s", errmsg);
+		mc_fatal("failed to open window icon: \"%s\"", wico.path);
 	}
 	m_InternalWindow->SetIcon(wico);
 
@@ -223,9 +225,9 @@ void Minecraft::OnTick()
 	
 #if defined(MC_ENABLE_PROFILER)
 	mc_trace("====================PROFILER RESUTLS====================");
-	mc_trace("FPS: {}  UPS: {}  ms per frame: {}", ctx.FPS, ctx.UPS, 1000.0f / ctx.FPS);
-	mc_trace("Chunk Updates: {}", cm->GetChunkUpdates());
-	mc_trace("Chunk Draws: {} Total Chunks: {}", cm->GetDrawCalls(), cm->GetChunksCount());
+	mc_trace("FPS: %i  UPS: %i  ms per frame: %f", ctx.FPS, ctx.UPS, 1000.0f / ctx.FPS);
+	mc_trace("Chunk Updates: %i", cm->GetChunkUpdates());
+	mc_trace("Chunk Draws: %i Total Chunks: %i", cm->GetDrawCalls(), cm->GetChunksCount());
 	mc_trace("--------------------------------------------------------");
 	ProfilerManager::Get().OnTick();
 	mc_trace("========================================================");

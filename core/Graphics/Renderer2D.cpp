@@ -8,6 +8,9 @@
 
 #include "Utils/Util.h"
 
+#define MC_FMT "renderer2D"
+#include <lib/logger/log.h>
+
 #define RENDERER2D_INITIAL_VERTICES 1000
 #define RENDERER2D_INITIAL_INDICES 6000
 #define RENDERER_MAX_TEXTURES 31

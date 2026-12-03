@@ -6,7 +6,8 @@
 
 #include "Events/EventManager.h"
 #include "Utils/Util.h"
-#include "Log/Log.h"
+
+#include <lib/logger/log.h>
 
 #include <GLFW/glfw3.h>
 
@@ -25,7 +26,7 @@ static void WebLoop()
 
 static void ErrorCallback(int error, const char* msg)
 {
-	mc_error("glfw error {}: {}\n", error, msg);
+	mc_error("glfw error %i: %s", error, msg);
 }
 
 namespace MC 
@@ -56,8 +57,13 @@ namespace MC
 
 		ErrorType Application::Init()
 		{
-			Log::Init(MC_LOG_STDOUT | MC_LOG_FILE, level_enum::trace);
-			mc_info("Minecraft rewrite engine version {}", MC_VERSION_STRING);
+			/* Init log system with default file. */
+			if (mc_log_init(MC_LOG_TRACE, MC_LOG_USE_CONSOLE, MC_LOG_USE_FILE, NULL) != 0) {
+				fprintf(stderr, "error initializing log system");
+				return ErrorType::LogError;
+			}
+
+			mc_info("Minecraft rewrite engine version %s", MC_VERSION_STRING);
 
 			glfwSetErrorCallback(ErrorCallback);
 
@@ -90,7 +96,7 @@ namespace MC
 			ErrorType err;
 			err = Init();
 			if (err != ErrorType::NoError) {
-				mc_fatal("engine error {}", (u32t)err);
+				mc_fatal("engine error %lu", (u32t)err);
 				goto app_end;
 			}
 
@@ -156,7 +162,7 @@ namespace MC
 			}
 
 			glfwTerminate();
-			Log::Finish();
+			mc_log_end();
 		}
 
 		void Application::Frame()

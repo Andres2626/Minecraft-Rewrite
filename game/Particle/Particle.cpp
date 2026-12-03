@@ -1,5 +1,7 @@
 #include "Particle/Particle.h"
 
+#include <math.h>
+
 static float NormRand()
 {
 	return static_cast<float>(rand()) / static_cast<float>(RAND_MAX);

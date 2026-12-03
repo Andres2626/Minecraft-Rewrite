@@ -18,8 +18,8 @@
 
 #include <GLFW/glfw3.h>
 
-#define MC_LOG_PREFIX "Window"
-#include "Log/Log.h"
+#define MC_FMT "window"
+#include <lib/logger/log.h>
 
 #ifdef MC_PLATFORM_WEB
 #include <emscripten/html5.h>
@@ -33,7 +33,7 @@ namespace MC
 		Window::Window(const char *title, const WindowProperties &properties)
 			: m_Title(title), m_Properties(properties)
 		{
-
+			
 		}
 
 		Window::~Window()
@@ -185,7 +185,7 @@ namespace MC
             });
 #endif /* !MC_PLATFORM_WEB */
 
-			mc_info("Window: width={} height={} title={}", 
+			mc_info("Window: width=%i height=%i title=%s", 
 					m_Properties.width,
 					m_Properties.height,
 					m_Title);

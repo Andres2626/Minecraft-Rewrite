@@ -2,6 +2,8 @@
 
 #include "Level/Level.h"
 
+#include <math.h>
+
 Entity::Entity(Level &level)
 	: m_Level(level)
 {

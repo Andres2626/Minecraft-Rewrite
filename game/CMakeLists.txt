@@ -35,7 +35,7 @@ else()
     target_link_libraries(${MCVER} PRIVATE zlib glfw gfx)
 endif()
 
-target_link_libraries(${MCVER} PRIVATE mccore gmath stb spdlog::spdlog)
+target_link_libraries(${MCVER} PRIVATE mccore logger gmath stb)
 
 # copy .dll files to .exe directory
 if(WIN32 AND NOT EMSCRIPTEN)

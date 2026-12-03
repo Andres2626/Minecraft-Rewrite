@@ -4,7 +4,6 @@
 
 #include <lib/gmath/gmath.h>
 
-
 namespace MC 
 {
 	namespace Graphics 

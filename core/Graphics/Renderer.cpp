@@ -5,9 +5,10 @@
 #include "Graphics/BlendValue.h"
 #include "Graphics/GL/GL.h"
 
-#include "Log/Log.h"
 #include "Utils/Util.h"
 
+#define MC_FMT "renderer"
+#include <lib/logger/log.h>
 
 namespace MC 
 {
@@ -89,18 +90,18 @@ namespace MC
 
 			mc_warn("Renderer Info");
 			mc_warn("Renderer: OpenGL");
-            mc_warn("Version: {}", s_Capabilities.version);
-			mc_warn("Vendor: {}", s_Capabilities.vendor);
-			mc_warn("Name: {}", s_Capabilities.renderer);
+            mc_warn("Version: %s", s_Capabilities.version);
+			mc_warn("Vendor: %s", s_Capabilities.vendor);
+			mc_warn("Name: %s", s_Capabilities.renderer);
 
 #if defined (_DEBUG)
 			mc_warn("Renderer capabilities");
-			mc_warn("Shading languaje version: {}", s_Capabilities.shaderVer);
-			mc_warn("Vertex and Fragment shader: {}", s_Capabilities.supportVFShader);
-			mc_warn("VBO: {}", s_Capabilities.supportVBO);
-			mc_warn("VAO: {}", s_Capabilities.supportVAO);
-			mc_warn("Instanced draw: {}", s_Capabilities.supportInstancedDraw);
-			mc_warn("Instanced attribs: {}", s_Capabilities.supportInstancedAttribs);
+			mc_warn("Shading languaje version: %s", s_Capabilities.shaderVer);
+			mc_warn("Vertex and Fragment shader: %i", s_Capabilities.supportVFShader);
+			mc_warn("VBO: %i", s_Capabilities.supportVBO);
+			mc_warn("VAO: %i", s_Capabilities.supportVAO);
+			mc_warn("Instanced draw: %i", s_Capabilities.supportInstancedDraw);
+			mc_warn("Instanced attribs: %i", s_Capabilities.supportInstancedAttribs);
 #endif
 
 			s_Init = true;
