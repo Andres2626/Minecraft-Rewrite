@@ -74,7 +74,7 @@ namespace MC
 
             oss << "========================================================\n";
 
-            mc_trace("%s", oss.str());
+            mc_trace("%s", oss.str().c_str());
 
             s_Entries.clear();
         }

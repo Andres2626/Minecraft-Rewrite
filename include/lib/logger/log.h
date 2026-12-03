@@ -24,12 +24,12 @@
 #endif
 
 /* log macros */
-#define mc_info(fmt, ...) mc_printf(MC_LOG_INFO, MC_FMT MC_PREFIX fmt, __VA_ARGS__)
-#define mc_warn(fmt, ...) mc_printf(MC_LOG_WARN, MC_FMT MC_PREFIX fmt, __VA_ARGS__)
-#define mc_error(fmt, ...) mc_printf(MC_LOG_ERROR, MC_FMT MC_PREFIX fmt, __VA_ARGS__)
-#define mc_fatal(fmt, ...) mc_printf(MC_LOG_FATAL, MC_FMT MC_PREFIX fmt, __VA_ARGS__)
-#define mc_debug(fmt, ...) mc_printf(MC_LOG_DEBUG, MC_FMT MC_PREFIX fmt, __VA_ARGS__)
-#define mc_trace(fmt, ...) mc_printf(MC_LOG_TRACE, MC_FMT MC_PREFIX fmt, __VA_ARGS__)
+#define mc_info(fmt, ...) mc_printf(MC_LOG_INFO, MC_FMT MC_PREFIX fmt, ##__VA_ARGS__)
+#define mc_warn(fmt, ...) mc_printf(MC_LOG_WARN, MC_FMT MC_PREFIX fmt, ##__VA_ARGS__)
+#define mc_error(fmt, ...) mc_printf(MC_LOG_ERROR, MC_FMT MC_PREFIX fmt, ##__VA_ARGS__)
+#define mc_fatal(fmt, ...) mc_printf(MC_LOG_FATAL, MC_FMT MC_PREFIX fmt, ##__VA_ARGS__)
+#define mc_debug(fmt, ...) mc_printf(MC_LOG_DEBUG, MC_FMT MC_PREFIX fmt, ##__VA_ARGS__)
+#define mc_trace(fmt, ...) mc_printf(MC_LOG_TRACE, MC_FMT MC_PREFIX fmt, ##__VA_ARGS__)
 
 enum
 {

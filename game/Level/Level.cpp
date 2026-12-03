@@ -13,6 +13,8 @@
 #define MC_FMT "level"
 #include <lib/logger/log.h>
 
+#include <string.h>
+
 using namespace File;
 
 Level::Level(const ivec3 &size)
