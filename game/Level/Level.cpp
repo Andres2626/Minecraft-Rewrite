@@ -10,8 +10,8 @@
 #include <Utils/Util.h>
 #include <Utils/gzip.h>
 
-#define MC_LOG_PREFIX "Level"
-#include <Log/Log.h>
+#define MC_FMT "level"
+#include <lib/logger/log.h>
 
 using namespace File;
 
@@ -20,12 +20,12 @@ Level::Level(const ivec3 &size)
 {
 	m_Volume = (size_t)(size.x * size.z * size.y);
 	if (!m_Volume) {
-		mc_fatal("invalid size x={} y={} z={}", size.x, size.z, size.y);
+		mc_fatal("invalid size x=%i y=%i z=%i", size.x, size.z, size.y);
 		return;
 	}
 
 	if (!m_TerrainAtlas.LoadFromFile("/terrain.png", GL_NEAREST)) {
-		mc_fatal("failed to open texture file: \"{}\"", m_TerrainAtlas.path);
+		mc_fatal("failed to open texture file: \"%s\"", m_TerrainAtlas.path);
 		return;
 	}
 	m_TerrainAtlas.Free();
@@ -71,7 +71,7 @@ Level::Level(const ivec3 &size)
 	m_Shader->SetUniform("s_fcolor1", GlobalGP.fg1.color);
 	m_Shader->SetUniform("s_fdensity1", GlobalGP.fg1.density);
 
-	mc_info("save_file={} x={} y={} z={} size={} renderer_size={}", m_LevelFile, size.x, 
+	mc_info("save_file=%s x=%i y=%i z=%i size=%i renderer_size=%i", m_LevelFile.c_str(), size.x, 
 		    size.z, size.y, m_Volume, m_ChunkManager->GetChunksCount());
 }
 
@@ -141,7 +141,7 @@ bool Level::Levelcheck()
 
 bool Level::Save() 
 {
-	mc_info("saving file={}", m_LevelFile);
+	mc_info("saving file=%s", m_LevelFile.c_str());
 
 	size_t outSize = 0;
 
@@ -155,14 +155,14 @@ bool Level::Save()
 	FileHandle fp = VirtualFileSystem::Open(m_LevelFile.c_str(), FileMode::Write);
 	if (fp.handle == MC_FILE_INVALID) {
 		free(raw);
-		mc_fatal("failed to open level file: \"{}\"", m_LevelFile);
+		mc_fatal("failed to open level file: \"%s\"", m_LevelFile.c_str());
 		return false;
 	}
 
 	if (!VirtualFileSystem::Write(fp, raw, outSize)) {
 		VirtualFileSystem::Close(fp);
 		free(raw);
-		mc_fatal("failed to write level file: \"{}\"", m_LevelFile);
+		mc_fatal("failed to write level file: \"%s\"", m_LevelFile.c_str());
 		return false;
 	}
 
@@ -173,13 +173,13 @@ bool Level::Save()
 
 bool Level::Load() 
 {
-	mc_info("loading level file=./{}", m_LevelFile);
+	mc_info("loading level file=./%s", m_LevelFile.c_str());
 
 	size_t outSize = 0, inSize = 0;
 
 	FileHandle fp = VirtualFileSystem::Open(m_LevelFile.c_str(), FileMode::ReadWrite);
 	if (fp.handle == MC_FILE_INVALID) {
-		mc_fatal("failed to open level file: \"{}\"", m_LevelFile);
+		mc_fatal("failed to open level file: \"%s\"", m_LevelFile.c_str());
 		return false;
 	}
 
@@ -200,7 +200,7 @@ bool Level::Load()
 	if (VirtualFileSystem::Read(fp, filbuff, inSize) == 0) {
 		VirtualFileSystem::Close(fp);
 		free(filbuff);
-		mc_fatal("failed to read level file: \"{}\"", m_LevelFile);
+		mc_fatal("failed to read level file: \"%s\"", m_LevelFile.c_str());
 		return false;
 	}
 	

@@ -4,8 +4,8 @@
 
 #include "Graphics/GL/GL.h"
 
-#define MC_LOG_PREFIX "VertexBuffer"
-#include "Log/Log.h"
+#define MC_FMT "vertexbuffer"
+#include <lib/logger/log.h>
 
 namespace MC 
 {

@@ -1,17 +1,9 @@
 set(ZLIBREPO https://github.com/madler/zlib.git)
 set(STBREPO https://github.com/nothings/stb.git)
-set(SPDLOGREPO https://github.com/gabime/spdlog.git)
 
 set(ZLIB_BUILD_MINIZIP OFF CACHE BOOL "" FORCE)
 set(ZLIB_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(ZLIB_BUILD_TESTING OFF CACHE BOOL "" FORCE)
-
-set(SPDLOG_BUILD_EXAMPLE OFF CACHE BOOL "" FORCE)
-set(SPDLOG_BUILD_TESTS OFF CACHE BOOL "" FORCE)
-set(SPDLOG_BUILD_BENCH OFF CACHE BOOL "" FORCE)
-set(SPDLOG_BUILD_SHARED OFF CACHE BOOL "" FORCE)
-set(SPDLOG_INSTALL OFF CACHE BOOL "" FORCE)
-set(SPDLOG_BUILD_WARNINGS OFF CACHE BOOL "" FORCE)
 
 if (EMSCRIPTEN)
     set(ZLIB_BUILD_SHARED OFF CACHE BOOL "" FORCE)
@@ -49,10 +41,6 @@ if(MC_AUTODEP)
     add_library(stb INTERFACE)
     target_include_directories(stb INTERFACE ${stb_SOURCE_DIR})
 
-    # SPDLOG
-    FetchContent_Declare(spdlog GIT_REPOSITORY ${SPDLOGREPO} GIT_TAG v1.17.0)
-    FetchContent_MakeAvailable(spdlog)
-
 else()
     add_library(stb INTERFACE)
     
@@ -63,6 +51,5 @@ else()
     endif()
     
     add_subdirectory(zlib)
-    add_subdirectory(spdlog)
     target_include_directories(stb INTERFACE stb/)
 endif()

@@ -4,8 +4,8 @@
 
 #include "Graphics/GL/GL.h"
 
-#define MC_LOG_PREFIX "ShaderManager"
-#include "Log/Log.h"
+#define MC_LOG_PREFIX "shader manager"
+#include <lib/logger/log.h>
 
 namespace MC 
 {
@@ -32,7 +32,7 @@ namespace MC
 			auto it = s_Shaders.find(name);
 
 			if (it != s_Shaders.end()) {
-				mc_warn("{} already registered.", name);
+				mc_warn("%s already registered.", name);
 				return;
 			}
 

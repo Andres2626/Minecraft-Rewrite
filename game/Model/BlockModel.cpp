@@ -2,6 +2,8 @@
 
 #include <Utils/Util.h>
 
+#include <array>
+
 static std::array<ivec3, 4> front = {
 	ivec3(1, 0, 0),
 	ivec3(0, 0, 0),

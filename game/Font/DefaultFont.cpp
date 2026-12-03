@@ -1,7 +1,8 @@
 #include "Font/DefaultFont.h"
 
 #include <Graphics/GL/GL.h>
-#include <Log/Log.h>
+
+#include <lib/logger/log.h>
 
 #define CHARS_PER_ROW 16
 #define CHARS_PER_COLUMN 16

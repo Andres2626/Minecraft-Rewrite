@@ -44,8 +44,6 @@
 #include "Layers/Stack.h"
 #include "Layers/Default.h"
 
-#include "Log/Log.h"
-
 #include "Physics/AABB.h"
 
 #include "Utils/gzip.h"

@@ -2,8 +2,6 @@
 
 #include "Utils/Timer.h"
 
-#include "Log/Log.h"
-
 #include <chrono>
 
 namespace MC 

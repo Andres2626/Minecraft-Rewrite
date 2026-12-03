@@ -13,6 +13,7 @@ namespace MC
 		WindowLibrary,
 		WindowBuild,
 		ContextInit,
+		LogError,
 		AssetLoad = 0x100,
 		FileNotFound,
 		ShaderCompileError,

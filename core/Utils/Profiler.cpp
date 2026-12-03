@@ -2,7 +2,7 @@
 
 #include "Utils/Profiler.h"
 
-#include "Log/Log.h"
+#include <lib/logger/log.h>
 
 #include <iomanip>
 
@@ -74,7 +74,7 @@ namespace MC
 
             oss << "========================================================\n";
 
-            mc_trace("{}", oss.str());
+            mc_trace("%s", oss.str());
 
             s_Entries.clear();
         }

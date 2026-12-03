@@ -6,6 +6,8 @@
 #include <Graphics/Shader/ShaderManager.h>
 #include <Utils/Profiler.h>
 
+#include <lib/logger/log.h>
+
 StaticModelRenderer::StaticModelRenderer()
 {
 
@@ -44,7 +46,7 @@ void StaticModelRenderer::End()
 	for (auto& instance : m_Instances) {
 		const ModelType &mt = instance.first;
 		if ((u32t)mt > (u32t)ModelType::END) {
-			mc_error("invalid instanced model type. model: {} not exist", (u32t)mt);
+			mc_error("invalid instanced model type. model: %lu not exist", (u32t)mt);
 			return;
 		}
 

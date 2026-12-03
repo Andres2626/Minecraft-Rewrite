@@ -2,7 +2,8 @@
 
 #include "Memory/Allocator.h"
 
-#include "Log/Log.h"
+#define MC_FMT "allocator"
+#include <lib/logger/log.h>
 
 namespace MC
 {
@@ -23,7 +24,7 @@ namespace MC
 
         void *Allocator::AllocateDebug(size_t size, const char* file, int line)
         {
-            mc_warn("Allocate in {}:{}", file, line);
+            mc_warn("Allocate in %s:%i", file, line);
             return Allocate(size);
         }
 
@@ -37,7 +38,7 @@ namespace MC
 
         void Allocator::FreeDebug(void *blk, const char* file, int line)
         {
-            mc_warn("Free in {}:{}", file, line);
+            mc_warn("Free in %s:%i", file, line);
             Free(blk);
         }
     }

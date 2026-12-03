@@ -4,7 +4,8 @@
 
 #include "Graphics/GL/GL.h"
 
-#include "Log/Log.h"
+#define MC_FMT "texture"
+#include <lib/logger/log.h>
 
 #include <stb_image.h>
 
@@ -45,7 +46,7 @@ namespace MC
 				format = GL_RGBA; 
 				break;
 			default:
-				mc_error("unsupported image channel format: {}", nr_channels);
+				mc_error("unsupported image channel format: %i", nr_channels);
 				return false;
 			}
 
@@ -61,7 +62,7 @@ namespace MC
 			glTexImage2D(GL_TEXTURE_2D, 0, format, x, y, 0, format, GL_UNSIGNED_BYTE, pixels);
 			glGenerateMipmap(GL_TEXTURE_2D);
 
-			mc_info("texture loaded: path={} x={} y={} mode={:x} format={:x}", path, x, y, static_cast<unsigned>(mode), static_cast<unsigned>(format));
+			mc_info("path=%s x=%i y=%i mode=%x format=%x", path, x, y, static_cast<unsigned>(mode), static_cast<unsigned>(format));
 
 			return true;
 		}

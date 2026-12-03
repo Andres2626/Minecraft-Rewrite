@@ -2,10 +2,11 @@
 
 #include "App/Input.h"
 
-#include "Log/Log.h"
 #include "Events/EventManager.h"
 #include "Events/KeyboardEvent.h"
 #include "Events/MouseEvent.h"
+
+#include <lib/logger/log.h>
 
 #include <GLFW/glfw3.h>
 
@@ -30,6 +31,8 @@ namespace MC
 
 		void Input::Init()
 		{
+			mc_info("input: initializing");
+
             s_MouseFirst = true;
             s_MouseLast = {0.0f, 0.0f};
             
@@ -53,7 +56,7 @@ namespace MC
 			UNREGISTER_EVENT(Events::EventType::KeyBoardButton, s_KeyID);
 			UNREGISTER_EVENT(Events::EventType::MouseButton, s_ButtonID);
 			UNREGISTER_EVENT(Events::EventType::CursorMoved, s_CursorID);
-			mc_info("input system finished");
+			mc_info("input: finish");
 		}
 
 		void Input::OnEvent(Events::Event &ev)

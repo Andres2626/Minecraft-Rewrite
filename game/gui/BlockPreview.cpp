@@ -2,6 +2,8 @@
 
 #include <Utils/Util.h>
 
+#include <lib/logger/log.h>
+
 BlockPreview::BlockPreview()
 {
 	VertexLayout VL;

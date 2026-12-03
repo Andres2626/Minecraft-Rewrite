@@ -4,11 +4,11 @@
 
 #include "Graphics/GL/GL.h"
 
-#define MC_LOG_PREFIX "Shader"
-#include "Log/Log.h"
-
 #include "Filesystem/VirtualFileSystem.h"
 #include "Utils/Util.h"
+
+#define MC_FMT "shader"
+#include <lib/logger/log.h>
 
 namespace MC 
 {
@@ -90,7 +90,7 @@ namespace MC
 			File::FileHandle fp = File::VirtualFileSystem::Open(virtpath, File::FileMode::Read);
 			if (fp.handle == MC_FILE_INVALID) {
 				//err.SetError(ErrorType::FileNotFound);
-				mc_fatal("failed to open shader file \"{}\"\n", virtpath);
+				mc_fatal("failed to open shader file \"%s\"\n", virtpath);
 				return {};
 			}
 
@@ -100,7 +100,7 @@ namespace MC
 			if (!File::VirtualFileSystem::Read(fp, out.data(), sz)) {
 				File::VirtualFileSystem::Close(fp);
 				//err.SetError(ErrorType::AssetLoad);
-				mc_fatal("failed to read shader file \"{}\"\n", virtpath);
+				mc_fatal("failed to read shader file \"%s\"\n", virtpath);
 				return {};
 			}
 
@@ -148,7 +148,7 @@ namespace MC
 			ShaderSources shaders = ParseFromFile(virtpath);
 			m_Impl->ID = Create(shaders.Vertex.c_str(), shaders.Fragment.c_str());
 
-			mc_info("path={}", m_Impl->Path);
+			mc_info("path=%s", m_Impl->Path);
 		}
 
 		Shader::~Shader() 
@@ -195,7 +195,7 @@ namespace MC
 					mc_error("fragment shader error");
 					break;
 				default:
-					mc_error("unknoun shader {}", type);
+					mc_error("unknoun shader %s", type);
 					break;
 				}
 
@@ -289,7 +289,7 @@ namespace MC
 			int location = glGetUniformLocation(m_Impl->ID, name);
 #if defined (MC_USE_DEBUG)
 			if (location == -1)
-				mc_debug("shader uniform name \"{}\" does not exist", name);
+				mc_debug("shader uniform name \"%s\" does not exist", name);
 #endif
 			m_Impl->UniformLocations[name] = location;
 			return location;
