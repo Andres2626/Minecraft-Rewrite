@@ -113,8 +113,8 @@ namespace MC
 					glVertexAttribDivisor(attr[i].index, attr[i].divisor);
 #else
 					glad_glVertexAttribDivisorARB(attr[i].index, attr[i].divisor);
-				}
 #endif
+				}
 			}
 		}
 
