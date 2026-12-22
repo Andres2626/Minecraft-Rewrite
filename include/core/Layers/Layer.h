@@ -25,6 +25,7 @@ namespace MC
 			virtual void OnRender(float alpha) = 0;
 			virtual void OnTick() = 0;
 			virtual void OnSuspended() = 0;
+            virtual void OnShutdown() = 0;
 		public:
 			inline bool IsVisible() { return m_Visible; }
 			inline void SetVisible(bool visible) { m_Visible = visible; }

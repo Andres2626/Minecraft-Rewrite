@@ -92,7 +92,8 @@ bool Minecraft::Init()
 	m_GUI = std::make_unique<gui>(m_Player.get(), m_WinSize);
 
 	for (int i = 0; i < 10; i++) {
-		auto zm = std::make_unique<Zombie>(*m_Level, vec3(128.0f, 0.0f, 128.0f));
+        vec3 p = vector3f_component(128.0f, 0.0f, 128.0f);
+		auto zm = std::make_unique<Zombie>(*m_Level, p);
 		zm->ResetPos();
 		m_EntityManager->Register<Zombie>(std::move(zm));
 	}
@@ -239,5 +240,11 @@ void Minecraft::OnTick()
 void Minecraft::OnSuspended() 
 {
 	Default::OnSuspended();
+}
+
+void Minecraft::OnShutdown()
+{
+    Default::OnShutdown();
+    ModelManager::Release();
 }
 

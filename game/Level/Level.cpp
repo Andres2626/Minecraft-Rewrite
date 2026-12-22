@@ -297,7 +297,6 @@ bool Level::BuildMap()
 		}
 	}
 
-    /* cave generation based on version c0.0.11a */
 	for (int i = 0; i < count; i++) {
 		vector3f u = vector3f_component(m_Random.NextFloat() * m_Size.x, m_Random.NextFloat() * m_Size.y, m_Random.NextFloat() * m_Size.z);
 		int len = (int)(m_Random.NextFloat() + m_Random.NextFloat() * 150.0f);

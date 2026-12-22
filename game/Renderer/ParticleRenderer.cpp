@@ -9,7 +9,8 @@ ParticleRenderer::ParticleRenderer()
 	m_Shader = &ShaderManager::Get("particle");
     m_Shader->Bind();
     m_Shader->SetUniform("s_t1", 0);
-    m_Shader->SetUniform("s_color", vec3(0.8f, 0.8f, 0.8f));
+    vec3 color = vector3f_scalar(0.8f);
+    m_Shader->SetUniform("s_color", color);
 }
 
 ParticleRenderer::~ParticleRenderer()

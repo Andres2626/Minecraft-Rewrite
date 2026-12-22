@@ -21,7 +21,7 @@ Zombie::Zombie(Level& level, vec3 pos)
     m_Shader = &ShaderManager::Get("character");
 
     for (auto& r : m_PartRot) 
-        r = vec3(0.0f);
+        r = vector3f_zero();
 }
 
 Zombie::~Zombie()
@@ -34,7 +34,7 @@ void Zombie::Update()
         attr.isDead = true;
 
     attr.oldPos = attr.pos;
-    vec2 a = vec2(0.0f, 0.0f);
+    vec2 a = vector2f_zero();
     rot += rotA;
     rotA = rotA * 0.99f;
     rotA = rotA + (NormRand() - NormRand()) * NormRand() * NormRand() * 0.009999999776482582f;

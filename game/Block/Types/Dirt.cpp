@@ -3,7 +3,7 @@
 DirtBlock::DirtBlock()
 	: Block(BlockType::DIRT, 2)
 {
-	front = vec2(2 * UV_COORD, 0);
+	front = vector2f_component(2 * UV_COORD, 0);
 	back = front;
 	left = front;
 	right = front;

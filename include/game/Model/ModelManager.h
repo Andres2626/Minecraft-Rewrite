@@ -12,4 +12,6 @@ public:
 	static void Init();
 	static void Register(ModelType type, std::unique_ptr<IModel> model);
 	static IModel &GetModelType(ModelType type);
+    static void Clear();
+    static void Release();
 };

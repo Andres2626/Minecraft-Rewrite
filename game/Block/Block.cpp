@@ -28,14 +28,17 @@ void Block::OnDestroy(Level *lev, const ivec3 &pos, EntityManager &entities)
 	for (int offsetX = 0; offsetX < spread; offsetX++) {
 		for (int offsetY = 0; offsetY < spread; offsetY++) {
 			for (int offsetZ = 0; offsetZ < spread; offsetZ++) {
-				float tx = pos.x + (offsetX + 0.5f) / spread;
-				float ty = pos.y + (offsetY + 0.5f) / spread;
-				float tz = pos.z + (offsetZ + 0.5f) / spread;
-				float mx = tx - pos.x - 0.5f;
-				float my = ty - pos.y - 0.5f;
-				float mz = tz - pos.z - 0.5f;
-
-				auto pl = std::make_unique<Particle>(*lev, vec3(tx, ty, tz), vec3(mx, my, mz), (u32t)m_TexID);
+                vec3 o = vector3f_component((float)offsetX, (float)offsetY, (float)offsetZ);
+                o = vector3f_add_scalar(&o, 0.5f);
+                
+                vec3 p = vector3f_component((float)pos.x, (float)pos.y, (float)pos.z);
+                vec3 t = vector3f_add_vec(&t, &o);
+                t = vector3f_div_scalar(&t, spread);
+                
+                vec3 m = vector3f_sub_vec(&t, &p);
+                m = vector3f_sub_scalar(&m, 0.5f);
+                
+				auto pl = std::make_unique<Particle>(*lev, t, m, (u32t)m_TexID);
 				entities.Register<Particle>(std::move(pl));
 			}
 		}
