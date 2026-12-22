@@ -89,6 +89,7 @@ void Entity::ResetPos()
 void Entity::SetPos(const vec3& newPos)
 {
 	attr.pos = newPos;
+	attr.oldPos = newPos;
 
 	/* Calculate new AABB */
 	vec3 p0 = vector3f_component(newPos.x - attr.size.x, newPos.y - attr.size.y, newPos.z - attr.size.x);

@@ -28,8 +28,8 @@ void ParticleRenderer::Render(Player &player, float alpha)
     m_Instances.clear();
 
     for (auto& z : m_Entities->Get<Particle>()) {
-        vec3 p1 = vector3f_lerp(&z->attr.oldPos, &z->attr.pos, alpha);
-        m_Instances.push_back({ p1, z->m_Tex, z->m_TextureOff });
+        vec3 p = vector3f_lerp(&z->attr.oldPos, &z->attr.pos, alpha);
+        m_Instances.push_back({ p, z->m_Tex, z->m_TextureOff });
     }
 
     if (m_Instances.empty())
