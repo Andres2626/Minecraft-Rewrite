@@ -59,5 +59,10 @@ namespace MC
 		{
 			glUseProgram(0);
 		}
+        
+        void ShaderManager::Clear()
+        {
+            s_Shaders.clear();
+        }
 	}
 }
