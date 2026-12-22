@@ -4,6 +4,7 @@
 
 #include "App/Input.h"
 
+#include "Graphics/Shader/ShaderManager.h"
 #include "Events/EventManager.h"
 #include "Utils/Util.h"
 
@@ -59,7 +60,7 @@ namespace MC
 		{
 			/* Init log system with default file. */
 			if (mc_log_init(MC_LOG_TRACE, MC_LOG_USE_CONSOLE, MC_LOG_USE_FILE, NULL) != 0) {
-				fprintf(stderr, "error initializing log system");
+				fprintf(stderr, "error initializing log system\n");
 				return ErrorType::LogError;
 			}
 
@@ -112,7 +113,6 @@ namespace MC
 			Run();
 		app_end:
 			Shutdown();
-			return;
 		}
 
 		void Application::Suspend()
@@ -143,8 +143,6 @@ namespace MC
 #else
             emscripten_set_main_loop(WebLoop, 0, true);
 #endif /* !MC_PLATFORM_WEB */
-
-            Stop();
 		}
 
 		void Application::Shutdown()
@@ -152,8 +150,9 @@ namespace MC
 #ifdef MC_PLATFORM_WEB
 			emscripten_cancel_main_loop();
 #endif /* MC_PLATFORM_WEB */
-
-			s_LayerStack.Finish();
+            OnShutdown();
+			s_LayerStack.Finish();          
+            Graphics::ShaderManager::Clear();
 			Input::Finish();
 
 			if (ctx.Win) {
@@ -224,7 +223,12 @@ namespace MC
 		{
 			s_LayerStack.OnSuspended();
 		}
-
+        
+        void Application::OnShutdown()
+        {
+            s_LayerStack.OnShutdown();
+        }
+        
 		Application &Application::Get()
 		{
 			mc_assert(s_Instance, "application instance is null pointer\n");

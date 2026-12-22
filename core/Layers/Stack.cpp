@@ -79,6 +79,14 @@ namespace MC
 					m_Impl->Layers[i]->OnSuspended();
 			}
 		}
+        
+        void Stack::OnShutdown()
+		{
+			for (u32t i = 0; i < m_Impl->Layers.size(); i++) {
+				if (m_Impl->Layers[i]->IsVisible())
+					m_Impl->Layers[i]->OnShutdown();
+			}
+		}
 
 	}
 }
