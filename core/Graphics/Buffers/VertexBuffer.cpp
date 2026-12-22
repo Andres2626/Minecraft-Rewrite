@@ -94,8 +94,27 @@ namespace MC
 						attr[i].offset);
 				}
 				glEnableVertexAttribArray(attr[i].index);
-				if (attr[i].divisor > 0)
+                
+                /*
+                 * WSL HACK: ARB extension is used directly because, although 
+                 * the driver supports instanced rendering, GLAD leaves the 
+                 * `glVertexAttribDivisor` funtion pointer to null.
+                 * Currently required by the base game and some engine classes.
+                 * Tested with: 
+                 *   - WSL 3.0.5.0
+                 *   - kernel version: 6.18.58.1-1 
+                 *   - Mesa 21.2.6
+                 *
+                 * TODO: Implement rendering fallback in case of instancing 
+                 * is not available or older versions of OpenGL are used.
+                 */
+				if (attr[i].divisor > 0) {
+#if defined (MC_PLATFORM_WEB)
 					glVertexAttribDivisor(attr[i].index, attr[i].divisor);
+#else
+					glad_glVertexAttribDivisorARB(attr[i].index, attr[i].divisor);
+#endif
+				}
 			}
 		}
 

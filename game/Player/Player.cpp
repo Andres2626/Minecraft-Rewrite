@@ -14,12 +14,24 @@ using namespace MC;
 using namespace App;
 
 Player::Player(Level &level)
-	: Entity(level), Cam({ 0.0f, 0.0f, 0.0f }), m_SelectedBlock(BlockType::ROCK), m_MouseSwap(false)
+	: Entity(level), Cam({ 0.0f, 0.0f, 0.0f })
 {
+    m_MouseSwap = false;
+    m_MouseLeft = false;
+    m_MouseRight = false;
+    m_RayState = false;
+    m_SelectedBlock = BlockType::ROCK;
+    m_HitResult = {};
+    m_VP = {};
+    attr.isGround = false;
+	attr.isDead = false;
+	attr.heightOffset = 1.62f;
+	attr.motion = vector3f_zero();
+	attr.rot = vector3f_zero();
+    
 	WindowProperties &pr = Application::Get().GetContext().WinProps;
 	float x = (float)pr.width;
 	float y = (float)pr.height;
-
 	Cam.aspect = x / y;
 	Cam.fov = 70.0f;
 	Cam.near = 0.05f;
@@ -28,7 +40,6 @@ Player::Player(Level &level)
 
 	/* create selector renderer */
 	m_Sel = std::make_unique<Selector>();
-	attr.heightOffset = 1.62f;
 	m_Shader = &ShaderManager::Get("selector");
 	ResetPos();
 }
@@ -41,11 +52,11 @@ Player::~Player()
 void Player::UpdateCamera(float alpha, float seconds)
 {
 	PROFILE_FUNCTION();
-	vec3 p1 = vector3f_lerp(&attr.oldPos, &attr.pos, alpha);
-	Cam.vec.position = p1;
+	vec3 p = vector3f_lerp(&attr.oldPos, &attr.pos, alpha);
+	Cam.vec.position = p;
 	Cam.Update();
-
-	mat4 V = Cam.GetView();
+    
+    mat4 V = Cam.GetView();
 	mat4 P = Cam.GetProjection();
 	m_VP = matrix4f_mult_mat(&P, &V);
 }
@@ -94,11 +105,11 @@ bool Player::Raycast(const vec3 &org, const vec3 &dir, Hitresult &ret)
 				vec3 ad = vector3f_abs(&d);
 
 				if (ad.x >= ad.y && ad.x >= ad.z)
-					normal = ivec3((dir.x > 0) ? -1 : 1, 0, 0);
+					normal = vector3i_component((dir.x > 0) ? -1 : 1, 0, 0);
 				else if (ad.y >= ad.x && ad.y >= ad.z)
-					normal = ivec3(0, (dir.y > 0) ? -1 : 1, 0);
+					normal = vector3i_component(0, (dir.y > 0) ? -1 : 1, 0);
 				else
-					normal = ivec3(0, 0, (dir.z > 0) ? -1 : 1);
+					normal = vector3i_component(0, 0, (dir.z > 0) ? -1 : 1);
 			}
 
 			ret.block = blockpos;
@@ -171,6 +182,7 @@ void Player::SetPos(const vec3 &newPos)
 {
 	/* Set player vectors */
 	attr.pos = newPos;
+    attr.oldPos = newPos;
 	Cam.vec.position = newPos;
 
 	/* Calculate new AABB */
@@ -190,9 +202,9 @@ void Player::UpdateRayCast()
 
 void Player::RenderPick(float time)
 {
-	PROFILE_FUNCTION();
+	PROFILE_FUNCTION();   
 	m_Shader->Bind();
-	m_Shader->SetUniform("s_VP", m_VP);
+	m_Shader->SetUniform("s_VP", GetVP());
 
 	if (!m_RayState)
 		return;
@@ -227,5 +239,5 @@ void Player::Pick()
 
 mat4 Player::GetVP()
 {
-	return m_VP;
+    return m_VP;
 }

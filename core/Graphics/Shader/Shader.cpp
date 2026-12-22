@@ -199,7 +199,7 @@ namespace MC
 					break;
 				}
 
-				mc_error("{}", &error[0]);
+				mc_error("%s", &error[0]);
 
 				glDeleteShader(id);
 				return 0;

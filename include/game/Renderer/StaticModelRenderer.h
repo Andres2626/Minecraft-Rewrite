@@ -11,7 +11,7 @@ using namespace MC;
 
 struct StaticBlockInstance
 {
-	ivec3 pos;
+	vec3 pos;
 	float brightness;
 };
 

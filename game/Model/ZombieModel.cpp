@@ -39,10 +39,10 @@ void ZombieModel::Build()
     arm1.AddBox({ -1.0f, -2.0f, -2.0f }, { 4.0f, 12.0f, 4.0f }, buff);
     leg0.AddBox({ -2.0f, 0.0f, -2.0f }, { 4.0f, 12.0f, 4.0f }, buff);
     leg1.AddBox({ -2.0f, 0.0f, -2.0f }, { 4.0f, 12.0f, 4.0f }, buff);
-    arm0.pos = vec3(-5.0f, -2.0f, 0.0f);
-    arm1.pos = vec3(5.0f, -2.0f, 0.0f);
-    leg0.pos = vec3(-2.0f, 12.0f, 0.0f);
-    leg1.pos = vec3(2.0f, 12.0f, 0.0f);
+    arm0.pos = vector3f_component(-5.0f, -2.0f, 0.0f);
+    arm1.pos = vector3f_component(5.0f, -2.0f, 0.0f);
+    leg0.pos = vector3f_component(-2.0f, 12.0f, 0.0f);
+    leg1.pos = vector3f_component(2.0f, 12.0f, 0.0f);
 
     /* build renderer */
     PushPart(head);

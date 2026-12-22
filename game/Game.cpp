@@ -34,11 +34,6 @@ public:
 	{
 		Application::Init();
 
-		if (mc_log_init(MC_LOG_TRACE, MC_LOG_USE_CONSOLE, MC_LOG_USE_FILE, NULL) != 0) {
-			fprintf(stderr, "error initializing log system");
-			return ErrorType::LogError;
-		}
-
 		VirtualFileSystem::Mount("/", new NativeFileSystem("assets/"));
 		VirtualFileSystem::Mount("/save", new NativeFileSystem("./"));
 

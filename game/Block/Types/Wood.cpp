@@ -3,7 +3,7 @@
 WoodBlock::WoodBlock()
 	: Block(BlockType::WOOD, 4)
 {
-	front = vec2(4 * UV_COORD, 0);
+	front = vector2f_component(4 * UV_COORD, 0);
 	back = front;
 	left = front;
 	right = front;

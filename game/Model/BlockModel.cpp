@@ -5,45 +5,45 @@
 #include <array>
 
 static std::array<ivec3, 4> front = {
-	ivec3(1, 0, 0),
-	ivec3(0, 0, 0),
-	ivec3(0, 1, 0),
-	ivec3(1, 1, 0)
+	vector3i_component(1, 0, 0),
+	vector3i_component(0, 0, 0),
+	vector3i_component(0, 1, 0),
+	vector3i_component(1, 1, 0)
 };
 
 static std::array<ivec3, 4> back = {
-	ivec3(0, 0, 1),
-	ivec3(1, 0, 1),
-	ivec3(1, 1, 1),
-	ivec3(0, 1, 1)
+	vector3i_component(0, 0, 1),
+	vector3i_component(1, 0, 1),
+	vector3i_component(1, 1, 1),
+	vector3i_component(0, 1, 1)
 };
 
 static std::array<ivec3, 4> left = {
-	ivec3(0, 0, 0),
-	ivec3(0, 0, 1),
-	ivec3(0, 1, 1),
-	ivec3(0, 1, 0)
+	vector3i_component(0, 0, 0),
+	vector3i_component(0, 0, 1),
+	vector3i_component(0, 1, 1),
+	vector3i_component(0, 1, 0)
 };
 
 static std::array<ivec3, 4> right = {
-	ivec3(1, 0, 1),
-	ivec3(1, 0, 0),
-	ivec3(1, 1, 0),
-	ivec3(1, 1, 1)
+	vector3i_component(1, 0, 1),
+	vector3i_component(1, 0, 0),
+	vector3i_component(1, 1, 0),
+	vector3i_component(1, 1, 1)
 };
 
 static std::array<ivec3, 4> bottom = {
-	ivec3(0, 0, 0),
-	ivec3(1, 0, 0),
-	ivec3(1, 0, 1),
-	ivec3(0, 0, 1)
+	vector3i_component(0, 0, 0),
+	vector3i_component(1, 0, 0),
+	vector3i_component(1, 0, 1),
+	vector3i_component(0, 0, 1)
 };
 
 static std::array<ivec3, 4> top = {
-	ivec3(0, 1, 0),
-	ivec3(0, 1, 1),
-	ivec3(1, 1, 1),
-	ivec3(1, 1, 0)
+	vector3i_component(0, 1, 0),
+	vector3i_component(0, 1, 1),
+	vector3i_component(1, 1, 1),
+	vector3i_component(1, 1, 0)
 };
 
 ivec3 FaceNormals[] = {

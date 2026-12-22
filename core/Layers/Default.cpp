@@ -41,5 +41,10 @@ namespace MC
 		{
 
 		}
+        
+        void Default::OnShutdown()
+		{
+
+		}
 	}
 }

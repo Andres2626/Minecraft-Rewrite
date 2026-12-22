@@ -3,7 +3,7 @@
 BushBlock::BushBlock()
 	: Block(BlockType::BUSH, 15)
 {
-	front = vec2(15 * UV_COORD, 0);
+	front = vector2f_component(15 * UV_COORD, 0);
 	back = front;
 	left = front;
 	right = front;

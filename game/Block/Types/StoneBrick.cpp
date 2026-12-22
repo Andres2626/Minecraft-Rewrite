@@ -3,7 +3,7 @@
 StoneBrickBlock::StoneBrickBlock()
 	: Block(BlockType::STONEBRICK, 16)
 {
-	front = vec2(0, UV_COORD);
+	front = vector2f_component(0, UV_COORD);
 	back = front;
 	left = front;
 	right = front;

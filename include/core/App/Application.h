@@ -104,7 +104,8 @@ namespace MC
 			void OnUpdate(Utils::Timestep &ts);
 			void OnRender(float alpha);
 			void OnTick();
-			void OnSuspended();      
+			void OnSuspended();
+            void OnShutdown();
 		public:
             /**
              * \brief Get current application instance.

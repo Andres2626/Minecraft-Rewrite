@@ -10,5 +10,5 @@ public:
 	PerlinNoiseFilter(int octave);
 	~PerlinNoiseFilter();
 public:
-	int* read(int width, int height, int *out);
+	bool read(int width, int height, int *out);
 };

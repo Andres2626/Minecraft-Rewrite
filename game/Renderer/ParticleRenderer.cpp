@@ -9,7 +9,8 @@ ParticleRenderer::ParticleRenderer()
 	m_Shader = &ShaderManager::Get("particle");
     m_Shader->Bind();
     m_Shader->SetUniform("s_t1", 0);
-    m_Shader->SetUniform("s_color", vec3(0.8f, 0.8f, 0.8f));
+    vec3 color = vector3f_scalar(0.8f);
+    m_Shader->SetUniform("s_color", color);
 }
 
 ParticleRenderer::~ParticleRenderer()
@@ -27,8 +28,8 @@ void ParticleRenderer::Render(Player &player, float alpha)
     m_Instances.clear();
 
     for (auto& z : m_Entities->Get<Particle>()) {
-        vec3 p1 = vector3f_lerp(&z->attr.oldPos, &z->attr.pos, alpha);
-        m_Instances.push_back({ p1, z->m_Tex, z->m_TextureOff });
+        vec3 p = vector3f_lerp(&z->attr.oldPos, &z->attr.pos, alpha);
+        m_Instances.push_back({ p, z->m_Tex, z->m_TextureOff });
     }
 
     if (m_Instances.empty())

@@ -54,4 +54,5 @@ public:
 	void OnRender(float alpha) override;
 	void OnTick() override;
 	void OnSuspended() override;
+    void OnShutdown() override;
 };

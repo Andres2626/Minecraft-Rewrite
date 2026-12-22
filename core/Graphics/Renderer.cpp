@@ -93,7 +93,6 @@ namespace MC
             mc_warn("Version: %s", s_Capabilities.version);
 			mc_warn("Vendor: %s", s_Capabilities.vendor);
 			mc_warn("Name: %s", s_Capabilities.renderer);
-
 #if defined (_DEBUG)
 			mc_warn("Renderer capabilities");
 			mc_warn("Shading languaje version: %s", s_Capabilities.shaderVer);
@@ -102,7 +101,7 @@ namespace MC
 			mc_warn("VAO: %i", s_Capabilities.supportVAO);
 			mc_warn("Instanced draw: %i", s_Capabilities.supportInstancedDraw);
 			mc_warn("Instanced attribs: %i", s_Capabilities.supportInstancedAttribs);
-#endif
+#endif /* _DEBUG */
 
 			s_Init = true;
         }

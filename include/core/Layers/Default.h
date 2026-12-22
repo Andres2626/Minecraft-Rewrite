@@ -19,6 +19,7 @@ namespace MC
 			virtual void OnRender(float alpha) override;
 			virtual void OnTick() override;
 			virtual void OnSuspended() override;
+            virtual void OnShutdown() override;
 		};
 	}
 }

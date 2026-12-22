@@ -15,6 +15,9 @@
 
 #include <string.h>
 
+#define _USE_MATH_DEFINES
+#include <math.h>
+
 using namespace File;
 
 Level::Level(const ivec3 &size)
@@ -230,46 +233,47 @@ bool Level::Load()
 
 bool Level::BuildMap()
 {
-	PerlinNoiseFilter f0(0);
-	PerlinNoiseFilter f1(0);
-	PerlinNoiseFilter f2(1);
-	PerlinNoiseFilter f3(1);
+	bool ret = true;
+	int count = m_Size.x * m_Size.y * m_Size.z / (256 * 64);
 
-	int *firstmap = (int*)malloc(m_Size.x * m_Size.z * sizeof(int));
-	int *secondmap = (int*)malloc(m_Size.x * m_Size.z * sizeof(int));
-	int *cliffmap = (int*)malloc(m_Size.x * m_Size.z * sizeof(int));
-	int *rockmap = (int*)malloc(m_Size.x * m_Size.z * sizeof(int));
-	firstmap = f0.read(m_Size.x, m_Size.z, firstmap);
-	secondmap = f1.read(m_Size.x, m_Size.z, secondmap);
-	cliffmap = f2.read(m_Size.x, m_Size.z, cliffmap);
-	rockmap = f3.read(m_Size.x, m_Size.z, rockmap);
+	/*
+	 * maps[0] = first map;
+	 * maps[1] = second map;
+	 * maps[2] = cliffs
+	 * maps[3] = rock
+	 */
+	int *maps[4];
+	for (int i = 0; i < 4; i++) {
+		maps[i] = (int*)malloc(m_Size.x * m_Size.z * sizeof(int));
+		if (!maps[i]) {
+			mc_fatal("error generating noise map");
+			ret = false;
+			goto out_noise_err;
+		}
 
-	if (!firstmap || !secondmap || !cliffmap || !rockmap) {
-		mc_fatal("error generating noise map");
-		if (firstmap)
-			free(firstmap);
-		if (secondmap)
-			free(secondmap);
-		if (cliffmap)
-			free(cliffmap);
-		if (rockmap)
-			free(rockmap);
+		/* 0 for first and second map and 1 for cliffs and rocks */
+		int octave = (i >= 2) ? 1 : 0;
+		PerlinNoiseFilter noise(octave);
 
-		return false;
+		if (!noise.read(m_Size.x, m_Size.z, maps[i])) {
+			mc_fatal("error reading noise");
+			ret = false;
+			goto out_noise_err;
+		}
 	}
 
 	for (int x = 0; x < m_Size.x; x++) {
 		for (int y = 0; y < m_Size.y; y++) {
 			for (int z = 0; z < m_Size.z; z++) {
 				int idx = x + z * m_Size.x;
-				int fHv = firstmap[idx];
-				int sHv = secondmap[idx];
+				int fHv = maps[0][idx];
+				int sHv = maps[1][idx];
 
-				if (cliffmap[idx] < 128)
+				if (maps[2][idx] < 128)
 					sHv = fHv;
 
 				int maxHeight = math_maxi(sHv, fHv) / 8 + m_Size.y / 3;
-				int maxRockHeight = rockmap[idx] / 8 + m_Size.y / 3;
+				int maxRockHeight = maps[3][idx] / 8 + m_Size.y / 3;
 
 				m_HeightMap[x + z * m_Size.x] = maxHeight;
 
@@ -293,11 +297,51 @@ bool Level::BuildMap()
 		}
 	}
 
-	free(firstmap);
-	free(secondmap);
-	free(cliffmap);
-	free(rockmap);
-	return true;
+	for (int i = 0; i < count; i++) {
+		vector3f u = vector3f_component(m_Random.NextFloat() * m_Size.x, m_Random.NextFloat() * m_Size.y, m_Random.NextFloat() * m_Size.z);
+		int len = (int)(m_Random.NextFloat() + m_Random.NextFloat() * 150.0f);
+		float dir1 = m_Random.NextFloat() * M_PI * 2.0f;
+		float dira1 = 0.0f;
+		float dir2 = m_Random.NextFloat() * M_PI * 2.0f;
+		float dira2 = 0.0f;
+
+		for (int l = 0; l < len; l++) {
+			u.x = u.x + sinf(dir1) * cosf(dir2);
+			u.y = u.y + cosf(dir1) * cosf(dir2);
+			u.z = u.z + sinf(dir2);
+			dir1 += dira1 * 0.2f;
+			dira1 *= 0.9f;
+			dira1 += m_Random.NextFloat() - m_Random.NextFloat();
+			dir2 *= 0.5f;
+			dira2 *= 0.9f;
+			dira2 += m_Random.NextFloat() - m_Random.NextFloat();
+			float size = sinf((float)l * M_PI / (float)len) * 2.5f + 1.0f;
+
+			for (int xx = (int)(u.x - size); xx <= (int)(u.x + size); xx++) {
+				for (int yy = (int)(u.y - size); yy <= (int)(u.y + size); yy++) {
+					for (int zz = (int)(u.z - size); zz <= (int)(u.z + size); zz++) {
+						float xd = (float)xx - u.x;
+						float yd = (float)yy - u.y;
+						float zd = (float)zz - u.z;
+						float d = xd * xd + yd * yd * 2.0f + zd * zd;
+
+						if (d < size * size && xx >= 1 && yy >= 1 && zz >= 1 && xx < m_Size.x - 1 && yy < m_Size.y - 1 && zz < m_Size.z - 1) {
+							int idx = GetBlockIndex({ xx, yy, zz });
+							if (m_Blocks[idx] == (int)BlockType::ROCK) {
+								m_Blocks[idx] = (int)BlockType::AIR;
+							}
+						}
+
+					}
+				}
+			}
+		}
+	}
+
+out_noise_err:
+	for (int i = 0; i < 4; i++)
+		free(maps[i]);
+	return ret;
 }
 
 void Level::Render(Player *player) 

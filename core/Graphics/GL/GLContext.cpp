@@ -6,6 +6,8 @@
 
 #include <GLFW/glfw3.h>
 
+#include <lib/logger/log.h>
+
 namespace MC 
 {
 	namespace Graphics 

@@ -23,7 +23,7 @@ Particle::Particle(Level &level, const vec3 &pos, const vec3 &motion, u32t tex)
 	attr.motion.x = attr.motion.x / distance * attr.speed * 0.7f;
 	attr.motion.y = attr.motion.y / distance * attr.speed;
 	attr.motion.z = attr.motion.z / distance * attr.speed * 0.7f;
-	m_TextureOff = vec2(NormRand() * 3.0f, NormRand() * 3.0f);
+	m_TextureOff = vector2f_component(NormRand() * 3.0f, NormRand() * 3.0f);
 }
 
 Particle::~Particle()

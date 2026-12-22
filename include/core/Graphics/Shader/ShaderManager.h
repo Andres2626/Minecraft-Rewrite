@@ -15,6 +15,8 @@ namespace MC
 		public:
 			static void Bind(const char *name);
 			static void Unbind();
+        public:
+            static void Clear();
 		};
 	}
 }

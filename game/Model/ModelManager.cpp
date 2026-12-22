@@ -29,3 +29,13 @@ IModel &ModelManager::GetModelType(ModelType type)
 	mc_assert((u32t)type < (u32t)ModelType::END, "invalid model type");
 	return *m_Models[(int)type]; 
 }
+
+void ModelManager::Clear()
+{
+    m_Models.clear();
+}
+
+void ModelManager::Release()
+{
+	std::vector<std::unique_ptr<IModel>>().swap(m_Models);
+}

@@ -29,7 +29,7 @@ private:
 	bool m_MouseRight;
 	bool m_RayState;
 	Hitresult m_HitResult;
-	mat4 m_VP;
+    mat4 m_VP;
 public:
 	PerspectiveCamera Cam;
 public:
