@@ -164,9 +164,10 @@ void ChunkMesh::AddFace(Level *lev, MeshData &buff, const ivec3 &fpos, Face f, B
 
 void ChunkMesh::AddModelInstance(const ivec3 &pos, BlockType ty, const float brightness)
 {
+	vec3 p = vector3f_component((float)pos.x, (float)pos.y, (float)pos.z);
 	switch (ty) {
 	case BlockType::BUSH:
-		m_BushInstances.push_back({ pos, brightness });
+		m_BushInstances.push_back({ p, brightness });
 		break;
 	default:
 		mc_assert(false, "not implemented block instance");

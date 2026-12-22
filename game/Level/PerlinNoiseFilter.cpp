@@ -21,13 +21,16 @@ PerlinNoiseFilter::~PerlinNoiseFilter()
 
 }
 
-int *PerlinNoiseFilter::read(int width, int height, int *out)
+bool PerlinNoiseFilter::read(int width, int height, int *out)
 {
 	Random random;
 
-	int *table = (int*)malloc(width * height *  sizeof(int));
+	if (!out)
+		return false;
+
+	int *table = (int*)malloc(width * height * sizeof(int));
 	if (!table)
-		return NULL;
+		return false;
 
 	/* create first table */
 	for (int step = width >> m_Octave, y = 0; y < height; y += step) {
@@ -84,5 +87,5 @@ int *PerlinNoiseFilter::read(int width, int height, int *out)
 
 	free(table);
 
-	return out;
+	return true;
 }
