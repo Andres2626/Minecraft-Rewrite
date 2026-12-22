@@ -108,8 +108,13 @@ namespace MC
                  * TODO: Implement rendering fallback in case of instancing 
                  * is not available or older versions of OpenGL are used.
                  */
-				if (attr[i].divisor > 0)
+				if (attr[i].divisor > 0) {
+#if defined (MC_PLATFORM_WEB)
+					glVertexAttribDivisor(attr[i].index, attr[i].divisor);
+#else
 					glad_glVertexAttribDivisorARB(attr[i].index, attr[i].divisor);
+				}
+#endif
 			}
 		}
 
